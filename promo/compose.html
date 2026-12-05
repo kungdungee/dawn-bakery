@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>새벽 빵집 골목 — 쇼츠 합성</title>
+<style>
+@font-face{font-family:"Jisu";src:url(../jisu.woff2) format("woff2")}
+:root{--paper:#fffaf0;--ink:#3b2c4a;--butter:#f7d488;--crust:#b5652b;--plum:#5b3f6e}
+*{box-sizing:border-box;margin:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#2e2550;font-family:Jisu,sans-serif;color:var(--ink)}
+#v{position:absolute;inset:0;overflow:hidden}
+#game{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%}
+#flash{position:absolute;inset:0;background:#fffaf0;opacity:0;pointer-events:none}
+.cap{position:absolute;left:0;right:0;top:64px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0}
+.line{display:flex;gap:0;padding:6px 18px 8px;background:var(--paper);border:3px solid var(--ink);border-radius:10px 18px 12px 16px;box-shadow:5px 6px 0 rgba(59,44,74,.9);font-size:44px;line-height:1.1;white-space:pre}
+.ch{display:inline-block}
+.hl{color:var(--crust)}
+.badge.stick{position:absolute;margin:0}
+.badge{margin-top:10px;font-size:27px;background:var(--butter);border:3px solid var(--ink);border-radius:999px;padding:4px 18px 6px;box-shadow:3px 4px 0 var(--ink)}
+/* 엔딩 카드 */
+#end{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#2e2550 0%,#5b3f6e 38%,#e9a37a 72%,#f7d488 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fffaf0}
+#end .star{position:absolute;width:10px;height:10px;background:#fffaf0;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%)}
+#logo{width:210px;height:210px;border-radius:44px;border:4px solid var(--ink);box-shadow:6px 7px 0 var(--ink)}
+#title{margin-top:26px;font-size:64px;text-shadow:4px 4px 0 var(--ink)}
+#sub{margin-top:10px;font-size:28px}
+#feat{margin-top:18px;font-size:24px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:6px 16px 8px;box-shadow:4px 5px 0 var(--ink)}
+#url{margin-top:56px;font-size:25px;color:var(--ink);background:var(--butter);border:3px solid var(--ink);border-radius:999px;padding:10px 22px 12px;box-shadow:4px 5px 0 var(--ink)}
+#tap{margin-top:14px;font-size:22px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="v">
+  <img id="game" alt="">
+  <div id="caps"></div>
+  <div id="flash"></div>
+  <div id="end">
+    <img id="logo" src="../icon-512.png" alt="">
+    <div id="title">새벽 빵집 골목</div>
+    <div id="sub">설치 없이 브라우저에서 바로!</div>
+    <div id="feat">빵 8종 · 꾸미기 100가지 · 황금빵</div>
+    <div id="url">kungdungee.github.io/dawn-bakery</div>
+    <div id="tap">프로필 링크에서 플레이 ▶</div>
+  </div>
+</div>
+<script>
+// ── 대본 / 타임라인 (초) ─────────────────────────────
+const FPS = 30;
+const SCENES = [
+  { clip: 'hook',   start: 0,    end: 3,    zoom: [1.18, 1.0], origin: '35% 58%' },
+  { clip: 'custom', start: 3,    end: 7,    zoom: [1.0, 1.05] },
+  { clip: 'walk',   start: 7,    end: 11,   zoom: [1.04, 1.0] },
+  { clip: 'bake',   start: 11,   end: 14.2,   zoom: [1.0, 1.04] },
+  { clip: 'dance',  start: 14.2, end: 16.7, zoom: [1.0, 1.1], origin: '40% 62%' },
+];
+const END_START = 16.7, DURATION = 20.2;
+// [*빵집*] 처럼 별표로 감싼 글자는 강조색
+const CAPTIONS = [
+  { start: 0.15, end: 3,    lines: ['새벽 6시,', '골목에서 제일 먼저', '문 여는 *빵집*'] },
+  { start: 3.1,  end: 7,    lines: ['말랑한 *반죽이*를', '내 맘대로 꾸미고'], badge: '꾸미기 100가지', top: 14, badgeAt: { top: 418, right: 18 } },
+  { start: 7.1,  end: 11,   lines: ['새벽 골목을', '*통통* 누비다가'] },
+  { start: 11.1, end: 14.2, lines: ['직접 *빵*을 굽고'], badge: '크루아상 · 소금빵 · 단팥빵 …' },
+  { start: 14.3, end: 16.7, lines: ['이웃에게', '*배달*까지!'] },
+];
+
+// ── 이징 ─────────────────────────────────────────
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = k => 1 - Math.pow(1 - k, 3);
+const easeInOut = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const back = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+
+// ── 자막 DOM 만들기 (글자 단위로 쪼개서 하나씩 튀어나오게) ──
+const capsEl = document.getElementById('caps');
+CAPTIONS.forEach(c => {
+  const box = document.createElement('div'); box.className = 'cap'; c.el = box; c.chars = []; c.lineEls = [];
+  if (c.top != null) box.style.top = c.top + 'px';
+  c.lines.forEach(text => {
+    const line = document.createElement('div'); line.className = 'line';
+    c.lineEls.push({ el: line, first: c.chars.length, rot: c.lineEls.length % 2 ? 1.2 : -1.4 });
+    let hl = false;
+    for (const ch of text) {
+      if (ch === '*') { hl = !hl; continue; }
+      const s = document.createElement('span'); s.className = 'ch' + (hl ? ' hl' : ''); s.textContent = ch;
+      line.appendChild(s); c.chars.push(s);
+    }
+    box.appendChild(line);
+  });
+  capsEl.appendChild(box);
+  if (c.badge) {
+    const b = document.createElement('div'); b.className = 'badge'; b.textContent = c.badge; c.badgeEl = b;
+    if (c.badgeAt) { b.classList.add('stick'); b.style.top = c.badgeAt.top + 'px'; b.style.right = c.badgeAt.right + 'px'; capsEl.appendChild(b); }
+    else box.appendChild(b);
+  }
+});
+
+// 엔딩 별
+const endEl = document.getElementById('end');
+const stars = [];
+for (let i = 0; i < 22; i++) {
+  const s = document.createElement('div'); s.className = 'star';
+  const x = (i * 37 % 100), y = (i * 53 % 45);
+  s.style.left = x + '%'; s.style.top = y + '%';
+  const sc = .6 + (i % 4) * .35; s._sc = sc; s._ph = i * .7;
+  endEl.appendChild(s); stars.push(s);
+}
+
+// ── seek(t): t초 순간의 화면을 정확히 그린다 ──────────
+const game = document.getElementById('game');
+const flash = document.getElementById('flash');
+async function seek(t) {
+  // 게임 영상
+  const sc = SCENES.find(s => t >= s.start && t < s.end) || SCENES[SCENES.length - 1];
+  const local = t - sc.start, len = sc.end - sc.start;
+  const fi = Math.min(Math.floor(local * FPS), Math.round(len * FPS) - 1);
+  const src = `frames/${sc.clip}/${String(fi).padStart(4, '0')}.jpg`;
+  if (!game.src.endsWith(src)) { game.src = src; await game.decode().catch(() => {}); }
+  const z = lerp(sc.zoom[0], sc.zoom[1], easeInOut(clamp(local / len)));
+  // 장면 전환: 살짝 커졌다가 들어오는 펀치
+  const punch = 1 + 0.06 * Math.exp(-local * 9);
+  game.style.transformOrigin = sc.origin || '50% 45%';
+  game.style.transform = `scale(${z * punch})`;
+  game.style.filter = t < 0.35 ? `blur(${(0.35 - t) * 20}px)` : 'none';
+
+  // 전환 플래시
+  let f = 0;
+  for (const s of SCENES.slice(1).map(s => s.start).concat(END_START)) {
+    const d = t - s; if (d > -0.06 && d < 0.25) f = Math.max(f, d < 0 ? (d + 0.06) / 0.06 * .7 : .7 * (1 - d / 0.25));
+  }
+  flash.style.opacity = f;
+
+  // 자막
+  for (const c of CAPTIONS) {
+    const lt = t - c.start, out = c.end - t;
+    const on = lt >= 0 && out > 0;
+    c.el.style.opacity = on ? clamp(out / 0.18) : 0;
+    if (!on) { if (c.badgeEl) c.badgeEl.style.opacity = 0; continue; }
+    c.el.style.transform = `translateY(${-(1 - clamp(out / 0.18)) * 20}px)`;
+    c.lineEls.forEach(L => {
+      const k = clamp((lt - L.first * 0.035 + 0.06) / 0.3);
+      L.el.style.opacity = clamp(k * 4);
+      L.el.style.transform = `rotate(${L.rot}deg) scale(${lerp(.5, 1, back(k))})`;
+    });
+    c.chars.forEach((s, i) => {
+      const k = clamp((lt - i * 0.035) / 0.32);
+      s.style.opacity = clamp(k * 3);
+      s.style.transform = `translateY(${(1 - back(k)) * 26}px) scale(${lerp(.4, 1, back(k))})`;
+    });
+    if (c.badgeEl) {
+      const k = clamp((lt - 0.5 - c.chars.length * 0.035) / 0.35);
+      c.badgeEl.style.opacity = clamp(k * 3) * clamp(out / 0.18);
+      c.badgeEl.style.transform = `scale(${back(k)}) rotate(${lerp(-12, -2, easeOut(k))}deg)`;
+    }
+  }
+
+  // 엔딩 카드
+  const e = t - END_START;
+  endEl.style.opacity = clamp(e / 0.25);
+  if (e >= 0) {
+    const pop = (delay, dur = .45) => back(clamp((e - delay) / dur));
+    const logo = document.getElementById('logo');
+    logo.style.transform = `scale(${pop(.05, .55)}) rotate(${Math.sin(e * 2.4) * 4}deg) translateY(${Math.sin(e * 3) * 6}px)`;
+    [['title', .35], ['sub', .55], ['feat', .75], ['url', 1.0], ['tap', 1.2]].forEach(([id, d]) => {
+      const el = document.getElementById(id), k = pop(d);
+      el.style.opacity = clamp((e - d) * 6); el.style.transform = `translateY(${(1 - k) * 30}px) scale(${lerp(.7, 1, k)})`;
+    });
+    // URL 강조 맥박
+    const u = document.getElementById('url');
+    if (e > 1.6) u.style.transform = `scale(${1 + 0.04 * Math.sin((e - 1.6) * 7)})`;
+    stars.forEach(s => s.style.transform = `scale(${s._sc * (0.6 + 0.4 * Math.sin(e * 3 + s._ph))})`);
+  }
+}
+window.seek = seek; window.DURATION = DURATION; window.FPS = FPS;
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body>
+</html>
