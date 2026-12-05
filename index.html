@@ -217,9 +217,14 @@ h2.cap{text-align:center}
 #sCode{width:100%;box-sizing:border-box;font:13px/1.3 monospace;border:2px solid var(--ink);border-radius:10px;padding:6px;background:#fffdf7;resize:none}
 .tabs button{font-size:16px}
 :root,html,body{color-scheme:only light}
+#load{position:fixed;inset:0;z-index:50;background:#f6d77a;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s;color:#3b2c4a;font-size:24px}
+#load svg{animation:ldb .6s ease-in-out infinite alternate}#load p{margin:10px 0 0;letter-spacing:2px}
+@keyframes ldb{from{transform:translateY(0) scale(1.05,.95)}to{transform:translateY(-18px) scale(.97,1.03)}}
+#load.hide{opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
+<div id="load"><svg viewBox="0 0 100 100" width="110" height="110"><path d="M14 60c0-24 16-38 36-38s36 14 36 38c0 14-12 23-36 23S14 74 14 60z" fill="#e9b46e" stroke="#3b2c4a" stroke-width="4"/><ellipse cx="38" cy="58" rx="4" ry="5" fill="#2b1d16"/><ellipse cx="62" cy="58" rx="4" ry="5" fill="#2b1d16"/><path d="M45 67q5 5 10 0" fill="none" stroke="#2b1d16" stroke-width="3" stroke-linecap="round"/><ellipse cx="30" cy="67" rx="6" ry="3.5" fill="#f08a7a" opacity=".7"/><ellipse cx="70" cy="67" rx="6" ry="3.5" fill="#f08a7a" opacity=".7"/></svg><p>빵 굽는 중…</p></div>
 <div id="app">
  <div id="stage">
   <div id="sky"></div>
@@ -324,7 +329,7 @@ const HOUSES=[
 
 /* ---------- 3D ---------- */
 const stage=$('#stage');
-let SET={mu:1,fx:1,low:false};try{const v=JSON.parse(localStorage.getItem('dawnbake-set')||'null');if(v&&typeof v==='object')SET={mu:Math.max(0,Math.min(1,+v.mu)),fx:Math.max(0,Math.min(1,+v.fx)),low:!!v.low};if(!isFinite(SET.mu))SET.mu=1;if(!isFinite(SET.fx))SET.fx=1}catch(e){}
+let SET={mu:1,fx:1,low:false,vib:true};try{const v=JSON.parse(localStorage.getItem('dawnbake-set')||'null');if(v&&typeof v==='object')SET={mu:Math.max(0,Math.min(1,+v.mu)),fx:Math.max(0,Math.min(1,+v.fx)),low:!!v.low,vib:v.vib!==false};if(!isFinite(SET.mu))SET.mu=1;if(!isFinite(SET.fx))SET.fx=1}catch(e){}
 const saveSet=()=>{try{localStorage.setItem('dawnbake-set',JSON.stringify(SET))}catch(e){}};
 const R=new THREE.WebGLRenderer({antialias:!SET.low,alpha:true});R.setPixelRatio(SET.low?1:Math.min(devicePixelRatio,2));
 R.shadowMap.enabled=!SET.low;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputEncoding=THREE.sRGBEncoding;stage.insertBefore(R.domElement,$('#labels'));
@@ -607,6 +612,8 @@ const sfx={
  talk(){if(!AU.c)return;const t=now();for(let i=0;i<5;i++)tone(t+i*.08,300+Math.random()*200,.07,{type:'triangle',v:.12})}
 };
 
+const vib=p=>{if(SET.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+{const V={coin:12,ding:20,yay:[25,40,35],puff:30,bell:10};for(const k in V){const f=sfx[k];sfx[k]=(...a)=>{vib(V[k]);return f(...a)}}}
 /* ---------- 상태 ---------- */
 let me=makeDough(cfg);scene.add(me.root);
 const P={pos:new THREE.Vector3(bakeDoor.pt.x,0,.6),yaw:0,target:null,pending:null,hop:0,y:0,vy:0};
@@ -647,7 +654,7 @@ let rMin=innerWidth<700;try{const v=localStorage.getItem('dawnbake-rmin');if(v!=
 function setRMin(v){rMin=v;$('#receipt').classList.toggle('min',v);$('#rHead').setAttribute('aria-expanded',String(!v));try{localStorage.setItem('dawnbake-rmin',v?'1':'0')}catch(e){}}
 $('#rHead').addEventListener('click',()=>{audioInit();sfx.tok();setRMin(!rMin)});
 function renderOrders(){const L=HOUSES.map((h,i)=>({h,i})).filter(o=>o.h.order);
- $('#rMini').innerHTML=(L.length?L.map(({h})=>ico(h.order.b)).join(''):'<span>주문 없음</span>')+`<span style="margin-left:6px;color:var(--crust)">${dd}/8</span>`;
+ $('#rMini').innerHTML=(L.length?L.map(({h})=>ico(h.order.b)).join(''):'<span>주문 없음</span>')+`<span style="margin-left:6px;color:var(--crust)">배달 ${dd}/8</span>`;
  $('#orders').innerHTML=L.length?L.map(({h,i})=>`<button data-h="${i}">${ico(h.order.b)}<span style="line-height:.95">${BREAD[h.order.b].n}${h.order.n>1?' ×'+h.order.n:''}<br><small style="font-weight:400;font-size:14px">${h.who}</small>${h.order.req?`<small class="rq">${h.order.vip?'미식가 ':h.order.sp?'단골 부탁 ★★★ ':''}“${reqShort(h.order.req,i)}”</small>`:''}</span><b class="tm" data-t="${i}"></b></button>`).join(''):'<div class="empty">지금은 주문이 없어요. 빵을 미리 구워 둘까요?</div>';
  HOUSES.forEach((h,i)=>{if(!h.lab)return;h.lab.innerHTML=h.order?`<div class="ord${h.order.bulk?' bulk':''}${h.order.vip||h.order.sp?' vip':''}">${ico(h.order.b)}${h.order.n>1?`<em>×${h.order.n}</em>`:''}<i></i></div>`:''});tickTimers()}
 function tickTimers(){HOUSES.forEach((h,i)=>{if(!h.order)return;const k=Math.max(0,Math.min(1,h.order.t/h.order.tm)),el=document.querySelector(`.tm[data-t="${i}"]`),bar=h.lab&&h.lab.querySelector('i');
@@ -738,13 +745,14 @@ const modal=$('#modal'),mq=[];
 function setHtml(){return`<h2>설정</h2>
  <label class="sl">음악 <input type="range" id="sMu" min="0" max="100" value="${Math.round(SET.mu*100)}"></label>
  <label class="sl">효과음 <input type="range" id="sFx" min="0" max="100" value="${Math.round(SET.fx*100)}"></label>
+ <label class="sl ck"><input type="checkbox" id="sVib" ${SET.vib?'checked':''}> 진동 <small>★★★·황금빵·동전을 받을 때 폰이 톡 떨려요</small></label>
  <label class="sl ck"><input type="checkbox" id="sLow" ${SET.low?'checked':''}> 가벼운 모드 <small>그림자를 끄고 화질을 낮춰서 오래된 폰에서도 부드럽게 (바꾸면 다시 불러와요)</small></label>
  <h3 style="margin:12px 0 4px;font-weight:400">저장 코드</h3><p style="font-size:14px;margin:0 0 6px">이 코드를 메모해 두면 폰을 바꾸거나 캐시를 지워도 이어서 할 수 있어요.</p>
  <textarea id="sCode" rows="3" placeholder="여기에 저장 코드를 붙여 넣고 불러오기"></textarea>
  <div class="mrow"><button class="b" id="sExp">코드 복사</button><button class="b" id="sImp">불러오기</button></div>`}
 $('#bSet').addEventListener('click',()=>{audioInit();sfx.tok();closeOven();closeShop();showCard(setHtml(),'닫기')});
 modal.addEventListener('input',e=>{if(e.target.id==='sMu'||e.target.id==='sFx'){SET[e.target.id==='sMu'?'mu':'fx']=e.target.value/100;if(AU.mu){AU.mu.gain.value=.3*SET.mu;AU.fx.gain.value=.5*SET.fx}saveSet()}});
-modal.addEventListener('change',e=>{if(e.target.id==='sLow'){SET.low=e.target.checked;saveSet();toast('다시 불러올게요…');setTimeout(()=>location.reload(),700)}});
+modal.addEventListener('change',e=>{if(e.target.id==='sVib'){SET.vib=e.target.checked;saveSet();if(SET.vib)vib(30)}if(e.target.id==='sLow'){SET.low=e.target.checked;saveSet();toast('다시 불러올게요…');setTimeout(()=>location.reload(),700)}});
 modal.addEventListener('click',e=>{const id=e.target.id;
  if(id==='sExp'){save();const raw=localStorage.getItem('dawnbake')||'{}';const code='DB1.'+btoa(unescape(encodeURIComponent(raw)));const ta=$('#sCode');ta.value=code;ta.select();
   const ok=()=>{toast('저장 코드를 복사했어요!');sfx.ding()};try{navigator.clipboard.writeText(code).then(ok,()=>{document.execCommand('copy');toast('코드를 길게 눌러 복사하세요')})}catch(_){toast('코드를 길게 눌러 복사하세요')}}
@@ -975,7 +983,13 @@ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)retur
 new ResizeObserver(resize).observe(stage);resize();
 let camH=2.6,last=performance.now(),T=0,stepD=0,mShown=-1;const cL=new THREE.Vector3(P.pos.x,.6,0);
 function lerpA(a,b,k){const d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*k}
-let fpsN=0,fpsT=0,fpsDone=false;try{fpsDone=!!localStorage.getItem('dawnbake-fps')}catch(e){}
+let idleT=0,fpsN=0,fpsT=0,fpsDone=false,occT=0;try{fpsDone=!!localStorage.getItem('dawnbake-fps')}catch(e){}
+const OCC=[];let occN=-1;const _b=new THREE.Box3(),_v=new THREE.Vector3();
+function occScan(){occN=scene.children.length;scene.children.forEach(o=>{if(o.userData.occ||o===me.root||!(o.isGroup||o.isMesh)||o.isPoints)return;o.userData.occ=1;_b.setFromObject(o);if(_b.isEmpty())return;const sz=_b.getSize(_v);if(_b.max.z<2.8||sz.x>4||sz.y<.5)return;
+ const mats=[];o.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material)){m.material=m.material.clone();mats.push(m.material)}});if(mats.length)OCC.push({o,box:_b.clone(),mats,k:1,tk:1})})}
+function occTick(){if(occN!==scene.children.length)occScan();const pr=[];for(const y of [.1,1.3])for(const x of [-.45,.45]){_v.set(P.pos.x+x,y+P.y,P.pos.z).project(cam);pr.push(_v.x,_v.y)}
+ const px0=Math.min(pr[0],pr[2],pr[4],pr[6]),px1=Math.max(pr[0],pr[2],pr[4],pr[6]),py0=Math.min(pr[1],pr[3],pr[5],pr[7]),py1=Math.max(pr[1],pr[3],pr[5],pr[7]);
+ OCC.forEach(c=>{c.box.setFromObject(c.o);let tk=1;if(c.o.visible&&c.box.min.z>P.pos.z+.3){let x0=9,x1=-9,y0=9,y1=-9;for(const X of [c.box.min.x,c.box.max.x])for(const Y of [c.box.min.y,c.box.max.y])for(const Z of [c.box.min.z,c.box.max.z]){_v.set(X,Y,Z).project(cam);x0=Math.min(x0,_v.x);x1=Math.max(x1,_v.x);y0=Math.min(y0,_v.y);y1=Math.max(y1,_v.y)}if(x0<px1&&x1>px0&&y0<py1&&y1>py0)tk=.2}c.tk=tk})}
 function loop(t){const rdt=(t-last)/1000,dt=Math.min(.05,rdt);last=t;T+=dt;
  if(open&&!fpsDone&&!SET.low&&rdt<1){fpsN++;fpsT+=rdt;if(fpsT>8){fpsDone=true;try{localStorage.setItem('dawnbake-fps','1')}catch(e){}if(fpsN/fpsT<20)toast('버벅이면 오른쪽 위 톱니에서 가벼운 모드를 켜 보세요')}}
  let moving=false;
@@ -999,6 +1013,7 @@ function loop(t){const rdt=(t-last)/1000,dt=Math.min(.05,rdt);last=t;T+=dt;
  // 통통 걷기
  if(P.vy||P.y>0){P.vy-=13*dt;P.y=Math.max(0,P.y+P.vy*dt);if(P.y===0)P.vy=0}
  let sq=1;
+ if(moving)idleT=0;else if(open&&!P.target&&emoT<=0&&(idleT+=dt)>.7)P.yaw=lerpA(P.yaw,0,1-Math.exp(-4*dt));
  if(moving){me.ph+=dt*9;const s=Math.abs(Math.sin(me.ph));me.root.position.y=P.y+s*.22;sq=1+Math.cos(me.ph*2)*.07;stepD+=dt;if(stepD>Math.PI/9){stepD=0;sfx.step()}}
  else{me.root.position.y=P.y;sq=1+Math.sin(T*2.4)*.025}
  me.body.scale.set(1/Math.sqrt(sq),sq,1/Math.sqrt(sq));me.root.position.x=P.pos.x;me.root.position.z=P.pos.z;me.root.rotation.y=P.yaw;me.body.rotation.z=moving?Math.sin(me.ph)*.08:0;
@@ -1018,9 +1033,12 @@ function loop(t){const rdt=(t-last)/1000,dt=Math.min(.05,rdt);last=t;T+=dt;
  // 고양이
  catWake=Math.max(0,catWake-dt);tail.rotation.z=1.2+Math.sin(T*(catWake||catMode?8:1.5))*.3;cat.children[1].position.y=.24+(catWake?.08:0);
  if(mkT>0){mkT-=dt;mk.scale.setScalar(1+(.6-mkT));if(mkT<=0)mk.visible=false}
+ // 가림 처리
+ if(open&&(occT+=dt)>.1){occT=0;occTick()}
+ OCC.forEach(o=>{if(Math.abs(o.k-o.tk)<.01)return;o.k+=(o.tk-o.k)*Math.min(1,dt*10);o.mats.forEach(m=>{m.opacity=o.k;m.transparent=o.k<.99;m.depthWrite=o.k>.9})});
  // 카메라
  const tx=open?P.pos.x:P.pos.x,narrow=stage.clientWidth<stage.clientHeight;
- const zoom=open?1:(narrow?2.2:2.1);cam.zoom+=(zoom-cam.zoom)*(1-Math.exp(-4*dt));cam.updateProjectionMatrix();
+ const zoom=open?(narrow?.8:1):(narrow?2.2:2.1);cam.zoom+=(zoom-cam.zoom)*(1-Math.exp(-4*dt));cam.updateProjectionMatrix();
  const ly=open?(narrow?1:.9):(narrow?1.1:.9);cL.lerp(v.set(tx,ly,open?0:P.pos.z),1-Math.exp(-4*dt));camH+=((open?9:2.6)-camH)*(1-Math.exp(-4*dt));
  cam.position.set(cL.x,cL.y+camH,cL.z+13);cam.lookAt(cL);cam.near=open?.1:10.2;cam.updateProjectionMatrix();
  R.render(scene,cam);
@@ -1056,6 +1074,7 @@ function buildDecor(k){if(decorOn[k])return;decorOn[k]=1;const bx=bakeDoor.x,fz=
 function applyUps(){fillTray();UPG.forEach(u=>{if(u.lv&&ups.has(u.k))buildDecor(u.k)});if(ups.has('flower')&&!flowersOn){flowersOn=true;for(let x=-23;x<=23;x+=1.15){for(const z of [-2.55,3.85]){if(Math.abs(x-bakeDoor.pt.x)<1.3&&z<0)continue;const c=['#e86f5a','#f2c94c','#e8b6c4','#8a7bd1','#fff8ea'][Math.abs(Math.round(x*3))%5];add(scene,Cyl(.02,.02,.3,4),'#5f8f5a',x,.4,z);add(scene,Sph(.1,8,6),c,x,.57,z);add(scene,Sph(.05,6,4),'#f2c94c',x,.6,z+.08)}}}}
 $('#cn').textContent=coins;renderLv();updFeat();checkAch();setRMin(rMin);renderOrders();applyUps();renderGoal();
 requestAnimationFrame(loop);
+const hideLoad=()=>{const l=$('#load');if(l&&!l.classList.contains('hide')){l.classList.add('hide');setTimeout(()=>l.remove(),500)}};(document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(()=>requestAnimationFrame(()=>requestAnimationFrame(hideLoad)));setTimeout(hideLoad,4000);
 if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
