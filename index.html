@@ -228,6 +228,12 @@ h2.cap{text-align:center}
  #menu,#emo{bottom:8px}#menu button,#emo button{height:40px}#tray{bottom:8px}#guide{bottom:72px}
  #toast{font-size:24px;top:30%}
 }
+#sline{font-size:15px;line-height:1.25;color:var(--crust);margin:2px 0 4px}#sline .sit{color:var(--plum)}
+.stp{display:flex;align-items:center;gap:10px;margin-bottom:6px}.stp i{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);flex:none;display:grid;place-items:center;font-size:24px;font-style:normal}.stp small{display:block;font-size:13px;color:var(--plum)}.stp b{font-weight:400;font-size:22px}
+.sgoal{background:#fff3c7;border:2px dashed var(--ink);border-radius:12px;padding:6px 10px;margin-top:8px}
+.capball.sitb{background:linear-gradient(180deg,#ffe3a8 50%,#fff8ea 50%);font-size:38px}
+.att{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.att>div{border:2px solid var(--ink);border-radius:12px;padding:4px 2px;text-align:center;background:#fffdf7}.att b{display:block;font-weight:400;font-size:14px}.att span{font-size:20px}.att small{display:block;font-size:11px;color:var(--plum);line-height:1.1}
+.att .got{opacity:.45;background:#efe6d6}.att .now{background:var(--butter);box-shadow:0 0 0 3px #e86f5a}.att>div:last-child{grid-column:span 1}
 </style>
 </head>
 <body>
@@ -238,7 +244,7 @@ h2.cap{text-align:center}
   <div id="labels"></div>
   <div id="toast"></div>
   <div id="hud">
-   <div id="receipt"><button id="rHead" aria-expanded="true" aria-label="오늘의 배달 접기/펴기"><span class="rt">오늘의 배달</span><span id="rMini"></span><svg class="chev" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" stroke="#3b2c4a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="rBody"><div id="goal"></div><div id="orders"></div></div></div>
+   <div id="receipt"><button id="rHead" aria-expanded="true" aria-label="오늘의 배달 접기/펴기"><span class="rt">오늘의 배달</span><span id="rMini"></span><svg class="chev" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" stroke="#3b2c4a" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="rBody"><div id="sline"></div><div id="goal"></div><div id="orders"></div></div></div>
    <div class="tr">
     <button class="tag" id="bLv" aria-label="빵집 레벨"><span id="lvn">Lv1</span><span class="xpb"><i id="lvb"></i></span></button>
     <div class="tag" id="coins"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#f2c94c" stroke="#3b2c4a" stroke-width="2"/><path d="M7 10h6M10 7v6" stroke="#3b2c4a" stroke-width="2"/></svg><span id="cn">0</span></div>
@@ -263,6 +269,7 @@ h2.cap{text-align:center}
     <p><b>⑤ 골목 놀이</b> 이웃·화분·가로등·나무통·빨래·참새를 톡 눌러 보세요. 숨은 동전이 있을지도! 오른쪽 아래 <b>안녕·폴짝·춤</b>으로 인사하면 이웃이 반응해요. 이웃을 하루 한 번 쓰다듬으면 하트 조각(2개 = ♥1).</p>
     <p><b>⑥ 요청과 포장</b> 손님이 "따끈하게", "별 셋", "리본 상자에" 같은 요청을 하면 맞춰 주세요. 보너스! 빵을 다 구우면 포장을 골라요. 이웃마다 좋아하는 포장이 있어요(이웃 수첩).</p>
     <p><b>⑦ 성장</b> 배달하면 경험치가 쌓여 <b>빵집 레벨</b>이 올라요. 레벨마다 새 빵·가게 꾸미기·미식가 손님이 열려요. 장터의 <b>꾸미기 캡슐</b>로 꽃관·산타 모자 같은 꾸미기를 모으고, <b>수첩</b>에서 빵 도감과 업적 보상을 챙겨요. ★★★ 노릇노릇한 빵은 가끔 <b>✨황금빵</b>이 돼요(동전 2배)!</p>
+    <p><b>⑩ 골목 이야기·출석·오늘의 골목</b> 영업일마다 이웃의 이야기가 한 장씩 이어져요(축제까지 7장!). 매일 들르면 출석 선물이 커지고, 7일째엔 한정 꾸미기. 날마다 화덕의 날·별사탕 비·장터 세일 같은 골목 상황이 생겨요.</p>
     <p><b>⑨ 별사탕</b> 골목 바닥에 가끔 반짝이는 별사탕이 떨어져 있어요. 바닥을 톡 눌러 걸어가서 주우면 동전과 경험치! 주황색 황금 별사탕은 동전 5개.</p>
     <p><b>⑧ 매일 미션</b> 수첩의 <b>미션</b> 탭에 매일 새 미션 3개가 생겨요. 하트 5개 단골 이웃은 가끔 <b>단골 부탁</b>(★★★ + 좋아하는 포장)을 해요. 성공하면 캡슐권! 오른쪽 위 톱니(설정)에서 음악·효과음 크기, 가벼운 모드, <b>저장 코드</b>를 쓸 수 있어요.</p>
     <p>바닥을 톡 누르면 그쪽으로 걸어가요. 방향키·스페이스, 숫자 1·2·3(인사·폴짝·춤)도 돼요.</p>
@@ -291,29 +298,30 @@ const ROWS=[
  {k:'mouth',l:'입',o:['헤','고양이','오','냠','메롱','활짝','세모','삐죽']},
  {k:'cheek',l:'볼',o:['분홍','없음','주근깨','빨강','반짝']},
  {k:'top',l:'토핑',o:['없음','참깨','슈가','초코칩','체리','스프링클','아몬드','초코 시럽','하트']},
- {k:'hat',l:'모자',o:['없음','요리사','두건','리본','왕관','개구리','베레모','밀짚모자','꽃관','산타','고양이 귀','곰 귀','헤드폰','병아리']},
+ {k:'hat',l:'모자',o:['없음','요리사','두건','리본','왕관','개구리','베레모','밀짚모자','꽃관','산타','고양이 귀','곰 귀','헤드폰','병아리','별 머리핀']},
  {k:'hatC',l:'모자색',c:CLR},
  {k:'face',l:'얼굴',o:['없음','동그란 안경','선글라스','하트 안경','콧수염','반창고','별 스티커']},
  {k:'neck',l:'목',o:['없음','나비넥타이','목도리','방울','진주 목걸이','손수건']},
- {k:'back',l:'등',o:['없음','바게트 가방','천사 날개','꽃 한 송이','풍선','작은 망토']},
+ {k:'back',l:'등',o:['없음','바게트 가방','천사 날개','꽃 한 송이','풍선','작은 망토','축제 깃발']},
  {k:'apron',l:'앞치마',c:CLR}];
 const DEF={shape:0,bake:1,eye:0,mouth:0,cheek:0,top:1,hat:1,hatC:0,face:0,neck:0,back:0,apron:1};
 const KEYS=Object.keys(DEF),LIM={};ROWS.forEach(r=>LIM[r.k]=(r.o||r.c).length);
 const PRICE={'bake:4':40,'top:5':25,'hat:4':30,'hat:5':50,'shape:4':60,'shape:5':60,'bake:5':35,'bake:6':35,'bake:7':35,'eye:4':20,'eye:5':20,'mouth:4':20,'mouth:5':20,'cheek:2':15,'cheek:4':25,'top:6':20,'top:7':25,'hat:6':35,'hat:7':35,'hat:12':45,'face:1':25,'face:2':35,'face:4':30,'neck:1':25,'neck:2':30,'back:1':40,'back:3':30,'hatC:7':10,'hatC:8':10,'hatC:9':10,'hatC:10':10,'apron:7':10,'apron:8':10,'apron:9':10,'apron:10':10};
+const SPEC={'hat:14':'출석 7일','back:6':'골목 이야기'};
 const CAPS=['eye:6','eye:7','mouth:6','mouth:7','cheek:3','top:8','hat:8','hat:9','hat:10','hat:11','hat:13','face:3','face:5','face:6','neck:3','neck:4','neck:5','back:2','back:4','back:5'];
 const UPG=[{k:'table',n:'야외 테이블',d:'빵집 앞에 테이블과 의자',p:60,lv:3},{k:'lights',n:'반짝 전구 줄',d:'빵집 앞에 알록달록 전구',p:50,lv:3},{k:'board',n:'칠판 메뉴판',d:'오늘의 빵 입간판',p:35,lv:3},{k:'display',n:'빵 진열대',d:'진열창에 빵이 가득',p:45,lv:4},{k:'bench',n:'골목 벤치',d:'쉬어 가는 나무 벤치',p:40,lv:5},{k:'fountain',n:'작은 분수',d:'골목에 졸졸 분수 (톡 해 봐요)',p:120,lv:6},{k:'oven',n:'넓은 오븐창',d:'노릇노릇 완벽 구간이 넓어져요',p:40},{k:'tray',n:'큰 쟁반',d:'빵을 4개까지 올려요',p:60},{k:'bike',n:'통통 운동화',d:'골목을 더 빨리 다녀요',p:80},{k:'flower',n:'골목 꽃길',d:'골목 양옆에 꽃이 피어요',p:30}];
-let owned=new Set(),ups=new Set(),daily={d:'',n:0,done:false,streak:0,last:'',pet:[],poke:[],found:0,ask:[],dance:0},hearts={},hp={},dayN=1,weather=0,xp=0,lv=1,tix=0,tot={dl:0,s3:0,gold:0,combo:0,found:0,cap:0,mk:{}},ach=[];
+let owned=new Set(),ups=new Set(),daily={d:'',n:0,done:false,streak:0,last:'',pet:[],poke:[],found:0,ask:[],dance:0},hearts={},hp={},dayN=1,weather=0,xp=0,lv=1,tix=0,tot={dl:0,s3:0,gold:0,combo:0,found:0,cap:0,mk:{}},ach=[],story={ch:0,st:0,n:0,last:0,set:[]},att={d:'',n:0},sit={d:0,k:'',shown:false};
 const COIN='<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#f2c94c" stroke="#3b2c4a" stroke-width="2"/><path d="M7 10h6M10 7v6" stroke="#3b2c4a" stroke-width="2"/></svg>';
-const locked=(k,i)=>(!!PRICE[k+':'+i]||CAPS.includes(k+':'+i))&&!owned.has(k+':'+i);
-const lockTag=(k,i)=>PRICE[k+':'+i]||'캡슐';
+const locked=(k,i)=>(!!PRICE[k+':'+i]||CAPS.includes(k+':'+i)||!!SPEC[k+':'+i])&&!owned.has(k+':'+i);
+const lockTag=(k,i)=>PRICE[k+':'+i]||SPEC[k+':'+i]||'캡슐';
 const randCfg=()=>{const c={};KEYS.forEach(k=>{let i;do i=Math.floor(Math.random()*LIM[k]);while(locked(k,i));c[k]=i});return c};
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();const today=()=>dstr(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
 let cfg={...DEF},myName='',coins=0,delivered=0;
-try{const s=JSON.parse(localStorage.getItem('dawnbake')||'null');if(s){KEYS.forEach(k=>{if(Number.isInteger(s.cfg?.[k])&&s.cfg[k]<LIM[k])cfg[k]=s.cfg[k]});myName=String(s.name||'').slice(0,8);coins=Math.max(0,+s.coins||0);owned=new Set((s.owned||[]).filter(x=>PRICE[x]||CAPS.includes(x)));ups=new Set((s.ups||[]).filter(x=>UPG.some(u=>u.k===x)));if(s.daily&&typeof s.daily==='object')daily={...daily,...s.daily};if(s.hearts&&typeof s.hearts==='object')for(const k in s.hearts){const v=Math.floor(+s.hearts[k]);if(v>0)hearts[k]=Math.min(5,v)}if(s.hp&&typeof s.hp==='object')for(const k in s.hp)hp[k]=Math.min(1,Math.max(0,Math.floor(+s.hp[k])||0));dayN=Math.max(1,Math.floor(+s.dayN)||1);weather=[0,1,2,3].includes(s.weather)?s.weather:0;if(s.prog&&typeof s.prog==='object'){xp=Math.max(0,+s.prog.xp||0);lv=Math.max(1,Math.min(30,Math.floor(+s.prog.lv)||1));tix=Math.max(0,Math.floor(+s.prog.tix)||0);if(s.prog.tot&&typeof s.prog.tot==='object')tot={...tot,...s.prog.tot,mk:{...(s.prog.tot.mk||{})}};if(Array.isArray(s.prog.ach))ach=s.prog.ach.filter(x=>typeof x==='string')}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('dawnbake')||'null');if(s){KEYS.forEach(k=>{if(Number.isInteger(s.cfg?.[k])&&s.cfg[k]<LIM[k])cfg[k]=s.cfg[k]});myName=String(s.name||'').slice(0,8);coins=Math.max(0,+s.coins||0);owned=new Set((s.owned||[]).filter(x=>PRICE[x]||CAPS.includes(x)||SPEC[x]));ups=new Set((s.ups||[]).filter(x=>UPG.some(u=>u.k===x)));if(s.daily&&typeof s.daily==='object')daily={...daily,...s.daily};if(s.hearts&&typeof s.hearts==='object')for(const k in s.hearts){const v=Math.floor(+s.hearts[k]);if(v>0)hearts[k]=Math.min(5,v)}if(s.hp&&typeof s.hp==='object')for(const k in s.hp)hp[k]=Math.min(1,Math.max(0,Math.floor(+s.hp[k])||0));dayN=Math.max(1,Math.floor(+s.dayN)||1);weather=[0,1,2,3].includes(s.weather)?s.weather:0;if(s.prog&&typeof s.prog==='object'){xp=Math.max(0,+s.prog.xp||0);lv=Math.max(1,Math.min(30,Math.floor(+s.prog.lv)||1));tix=Math.max(0,Math.floor(+s.prog.tix)||0);if(s.prog.tot&&typeof s.prog.tot==='object')tot={...tot,...s.prog.tot,mk:{...(s.prog.tot.mk||{})}};if(Array.isArray(s.prog.ach))ach=s.prog.ach.filter(x=>typeof x==='string')}if(s.story&&typeof s.story==='object'){story={...story,...s.story};story.ch=Math.max(0,Math.min(7,story.ch|0));if(!Array.isArray(story.set))story.set=[]}if(s.att&&typeof s.att==='object')att={d:String(s.att.d||''),n:Math.max(0,Math.min(7,s.att.n|0))};if(s.sit&&typeof s.sit==='object')sit={d:s.sit.d|0,k:String(s.sit.k||''),shown:!!s.sit.shown}}}catch(e){}
 KEYS.forEach(k=>{if(locked(k,cfg[k]))cfg[k]=DEF[k]});
 if(daily.d!==today()){if(daily.last!==yday()&&daily.last!==today())daily.streak=0;daily={...daily,d:today(),n:0,done:false,pet:[],poke:[],found:0,ask:[],dance:0,ms:null,m:null}}
 ['pet','poke','ask'].forEach(k=>{if(!Array.isArray(daily[k]))daily[k]=[]});daily.found=+daily.found||0;daily.dance=+daily.dance||0;
-const save=()=>{try{localStorage.setItem('dawnbake',JSON.stringify({cfg,name:myName,coins,owned:[...owned],ups:[...ups],daily,hearts,hp,prog:{xp,lv,tix,tot,ach},dayN,weather}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('dawnbake',JSON.stringify({cfg,name:myName,coins,owned:[...owned],ups:[...ups],daily,hearts,hp,prog:{xp,lv,tix,tot,ach},story,att,sit,dayN,weather}))}catch(e){}};
 const BREAD=[{n:'식빵',v:0,lv:1},{n:'크루아상',v:0,lv:1},{n:'소금빵',v:0,lv:1},{n:'단팥빵',v:0,lv:1},{n:'멜론빵',v:2,lv:2},{n:'도넛',v:2,lv:4},{n:'바게트',v:3,lv:6},{n:'딸기 케이크',v:5,lv:8}];
 const ig=w=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?'이':'가')};
 const ICON=[
@@ -534,6 +542,7 @@ function makeDough(c){
  if(c.hat===10)for(const s of [-1,1]){add(body,new THREE.ConeGeometry(.11,.22,4),hc,s*.2,top+.06,0,null,[0,Math.PI/4,-s*.25]);add(body,new THREE.ConeGeometry(.06,.12,4),'#f6b8cc',s*.2,top+.04,.06,null,[0,Math.PI/4,-s*.25])}
  if(c.hat===11)for(const s of [-1,1]){add(body,Sph(.11,12,10),hc,s*.22,top+.02,0);add(body,Sph(.06,10,8),'#f6d9c4',s*.22,top+.02,.07,[1,1,.5])}
  if(c.hat===12){add(body,new THREE.TorusGeometry(S.w*.95,.035,6,20,Math.PI),hc,0,top-S.w*.75,0);for(const s of [-1,1])add(body,Cyl(.11,.11,.08,14),hc,s*S.w*.95,top-S.w*.75,0,null,[0,0,Math.PI/2]);hy=top+.1}
+ if(c.hat===14){add(body,starGeo,'#f2c94c',S.w*.55,top-.05,S.fz*.55,[.24,.24,.24],[0,.6,.3]);add(body,starGeo,'#f6b8cc',S.w*.38,top+.05,S.fz*.6,[.13,.13,.13],[0,.4,-.2])}
  if(c.hat===13){add(body,Sph(.14,12,10),'#f6d55a',0,top+.12,0);add(body,Sph(.1,12,10),'#f6d55a',.02,top+.28,.03);add(body,new THREE.ConeGeometry(.03,.07,6),'#e8a23a',.02,top+.27,.14,null,[Math.PI/2,0,0]);for(const s of [-1,1])add(body,Sph(.018,6,4),'#2b1d16',.02+s*.04,top+.31,.11);hy=top+.38}
  // 얼굴 장식
  const fy=S.fy,fz=S.fz+.03;
@@ -555,6 +564,7 @@ function makeDough(c){
  if(c.back===2)for(const s of [-1,1])add(body,Sph(.22,14,10),'#ffffff',s*.24,by+.12,bz-.05,[1.2,.7,.25],[0,s*.4,s*.5]);
  if(c.back===3){add(body,Cyl(.012,.012,.6,4),'#5f8f5a',.12,top-.05,bz-.02,null,[0,0,-.25]);for(let k=0;k<5;k++){const a=k/5*6.283;add(body,Sph(.06,8,6),hc,.2+Math.cos(a)*.07,top+.25+Math.sin(a)*.07,bz-.02)}add(body,Sph(.045,8,6),'#f2c94c',.2,top+.25,bz)}
  if(c.back===4){add(body,Cyl(.006,.006,.9,4),'#ffffff',-.3,top+.15,bz-.1);add(body,Sph(.2,16,12),hc,-.3,top+.7,bz-.1,[1,1.15,1]);add(body,new THREE.ConeGeometry(.04,.06,6),hc,-.3,top+.47,bz-.1,null,[Math.PI,0,0])}
+ if(c.back===6){add(body,Cyl(.014,.014,.95,5),'#8a5530',-.22,by+.35,bz-.06,null,[0,0,.12]);for(let k=0;k<3;k++){const m=add(body,new THREE.ConeGeometry(.09,.16,3),['#e86f5a','#f2c94c','#7fb7a4'][k],-.2+k*.11-.05,by+.72-k*.012,bz-.06,null,[0,0,Math.PI]);m.scale.z=.3}add(body,Box(.34,.012,.012),'#8a5530',-.1,by+.79,bz-.06)}
  if(c.back===5)add(body,new THREE.CylinderGeometry(NR+.06,NR+.16,.6,20,1,true,Math.PI*.6,Math.PI*.8),new THREE.MeshStandardMaterial({color:hc,side:THREE.DoubleSide,roughness:.85}),0,by-.05,0);
  const tray=new THREE.Group();tray.position.y=Math.max(hy,top)+.04;body.add(tray);
  root.traverse(o=>{if(o.isMesh)o.castShadow=true});
@@ -629,26 +639,68 @@ let open=false,tray=[],dragYaw=0;
 function rebuild(){scene.remove(me.root);me=makeDough(cfg);scene.add(me.root);fillTray();save()}
 
 /* ---------- 레시피 카드 ---------- */
-function renderCard(){$('#list').innerHTML=ROWS.map(r=>`<div class="row"><div class="lab">${r.l}</div><div class="ch">${r.c?r.c.map((c,i)=>`<button class="o dot${locked(r.k,i)?' lock':''}" style="background:${c}" aria-label="${r.l} ${r.n?r.n[i]:i+1}${locked(r.k,i)?' '+lockTag(r.k,i):''}" ${locked(r.k,i)?`data-p="${lockTag(r.k,i)}"`:''} aria-pressed="${cfg[r.k]===i}" data-k="${r.k}" data-i="${i}"></button>`).join(''):r.o.map((o,i)=>`<button class="o${locked(r.k,i)?' lock':''}" aria-pressed="${cfg[r.k]===i}" data-k="${r.k}" data-i="${i}">${o}${locked(r.k,i)?(PRICE[r.k+':'+i]?`<span class="pr">${COIN}${PRICE[r.k+':'+i]}</span>`:'<span class="pr cp">캡슐</span>'):''}</button>`).join('')}</div></div>`).join('');$('#purse').innerHTML=COIN+coins}
+function renderCard(){$('#list').innerHTML=ROWS.map(r=>`<div class="row"><div class="lab">${r.l}</div><div class="ch">${r.c?r.c.map((c,i)=>`<button class="o dot${locked(r.k,i)?' lock':''}" style="background:${c}" aria-label="${r.l} ${r.n?r.n[i]:i+1}${locked(r.k,i)?' '+lockTag(r.k,i):''}" ${locked(r.k,i)?`data-p="${lockTag(r.k,i)}"`:''} aria-pressed="${cfg[r.k]===i}" data-k="${r.k}" data-i="${i}"></button>`).join(''):r.o.map((o,i)=>`<button class="o${locked(r.k,i)?' lock':''}" aria-pressed="${cfg[r.k]===i}" data-k="${r.k}" data-i="${i}">${o}${locked(r.k,i)?(PRICE[r.k+':'+i]?`<span class="pr">${COIN}${PRICE[r.k+':'+i]}</span>`:`<span class="pr cp">${lockTag(r.k,i)}</span>`):''}</button>`).join('')}</div></div>`).join('');$('#purse').innerHTML=COIN+coins}
 $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;audioInit();const id=b.dataset.k+':'+b.dataset.i;
- if(locked(b.dataset.k,+b.dataset.i)){const pr=PRICE[id];if(!pr){sfx.puff();toast('장터의 꾸미기 캡슐에서 나와요!');return}if(coins<pr){sfx.puff();toast(`동전 ${pr-coins}개가 더 필요해요`);return}coins-=pr;owned.add(id);syncCoins();sfx.coin();toast('새 꾸미기를 샀어요!');checkAch()}else sfx.tok();cfg[b.dataset.k]=+b.dataset.i;renderCard();rebuild();P.hop=.01;P.vy=3;});
+ if(locked(b.dataset.k,+b.dataset.i)){const pr=PRICE[id];if(!pr){sfx.puff();toast(SPEC[id]?`${SPEC[id]} 보상으로 받을 수 있어요!`:'장터의 꾸미기 캡슐에서 나와요!');return}if(coins<pr){sfx.puff();toast(`동전 ${pr-coins}개가 더 필요해요`);return}coins-=pr;owned.add(id);syncCoins();sfx.coin();toast('새 꾸미기를 샀어요!');checkAch()}else sfx.tok();cfg[b.dataset.k]=+b.dataset.i;renderCard();rebuild();P.hop=.01;P.vy=3;});
 $('#bRand').addEventListener('click',()=>{audioInit();sfx.hop();cfg=randCfg();renderCard();rebuild();P.vy=4});
 const nameI=$('#name');nameI.value=myName;nameI.addEventListener('input',()=>{myName=nameI.value.slice(0,8);save()});
 $('#bOpen').addEventListener('click',()=>{audioInit();sfx.bell();setOpen(true)});
 $('#bRecipe').addEventListener('click',()=>{sfx.tok();setOpen(false)});
 $('#bSound').addEventListener('click',e=>{audioInit();AU.on=!AU.on;if(AU.m)AU.m.gain.value=AU.on?1:0;e.currentTarget.textContent=AU.on?'소리 끄기':'소리 켜기'});
 $('#bHelp').addEventListener('click',()=>{sfx.tok();$('#help').classList.add('show')});
-$('#hClose').addEventListener('click',()=>{sfx.tok();$('#help').classList.remove('show')});
+$('#hClose').addEventListener('click',()=>{sfx.tok();$('#help').classList.remove('show');if(helpWait&&open){helpWait=false;setTimeout(dayCards,350)}});
 renderCard();
 function setOpen(on){open=on;document.body.classList.toggle('open',on);closeOven();closeShop();P.target=null;P.pending=null;dragYaw=0;
- if(on){try{if(!localStorage.getItem('dawnbake-help')){$('#help').classList.add('show');localStorage.setItem('dawnbake-help','1')}}catch(e){}if(!HOUSES.some(h=>h.order))newOrder(),newOrder();setWeather(weather);renderGoal()}
+ if(on){try{if(!localStorage.getItem('dawnbake-help')){$('#help').classList.add('show');localStorage.setItem('dawnbake-help','1')}}catch(e){}if(!HOUSES.some(h=>h.order))newOrder(),newOrder();setWeather(weather);pickSit();renderGoal();if(story.ch>=7)buildFestival();setTimeout(()=>{if(open)dayCards()},500)}
  requestAnimationFrame(resize)}
 let toastT;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800)}
 
 /* ---------- 주문·콤보·하루 ---------- */
 const WEA=['맑음','비','눈','벚꽃'];
 let orderCD=9,combo=0,dd=0,stat={perf:0,best:0,earn:0},ev=null,evCD=40,catMode=0,tickAcc=0;
-const ordT=bulk=>(bulk?100:70)+(weather===2?20:0);
+const SIT={oven:['🔥','화덕의 날','오븐이 고장 나서 오늘은 화덕으로 구워요. 굽기 바늘이 빨라져요! 대신 배달마다 동전 +2.'],
+ bulk:['📦','단체 주문의 날','골목 모임이 있대요. 2개씩 주문하는 손님이 많아요.'],
+ candy:['✨','별사탕 비','하늘에서 별사탕이 쏟아져요! 바닥을 잘 살펴보세요.'],
+ slow:['☕','느긋한 날','손님들이 느긋해요. 주문 시간이 넉넉해요.'],
+ sale:['🏷️','장터 세일','장터 물건 20% 할인, 꾸미기 캡슐은 동전 15개!'],
+ gold:['🌟','황금빵 데이','오늘은 황금빵이 훨씬 잘 나와요!'],
+ rush:['⏰','바쁜 아침','주문이 빨리빨리 들어와요. 대신 배달마다 동전 +3!']};
+const S_=k=>sit.k===k&&sit.d===dayN;
+const ATT=[{c:10},{c:15},{tix:1},{c:25},{c:30},{tix:1},{item:'hat:14'}];
+const attTxt=r=>r.item?(owned.has(r.item)?'캡슐권 2장':'별 머리핀'):r.tix?`캡슐권 ${r.tix}장`:`동전 ${r.c}`;
+function attCheck(){if(att.d===today())return;att.n=att.d===yday()?att.n%7+1:1;att.d=today();save();const n=att.n,r=ATT[n-1];
+ showCard(`<h2>출석 달력</h2><p style="font-size:15px;margin:0 0 8px">매일 들르면 선물이 커져요. 하루라도 빠지면 1일부터 다시!</p><div class="att">${ATT.map((x,k)=>`<div class="${k+1<n?'got':k+1===n?'now':''}"><b>${k+1}일</b><span>${k===6?'🎁':x.tix?'🎫':'🪙'}</span><small>${attTxt(x)}</small></div>`).join('')}</div>`,'선물 받기',()=>{
+  if(r.item){if(owned.has(r.item))tix+=2;else{owned.add(r.item);setTimeout(()=>toast('별 머리핀을 받았어요! 꾸미기에서 써 봐요'),300)}}else if(r.tix)tix+=r.tix;else{coins+=r.c;syncCoins()}sfx.yay();toast(`출석 ${n}일째 선물: ${attTxt(r)}`);save();checkAch()})}
+const STORY=[
+ {i:0,t:'축제 소식',in:['반죽아, 들었니? 일주일 뒤에 골목 봄 축제가 열린대!','올해 축제 빵을 네 빵집이 맡아 주면 좋겠구나. 우선 골목 사람들에게 네 빵 맛을 보여 주렴.'],goal:'빵 3번 배달하기',g:3,ev:(k)=>k==='dl',out:'역시 네 빵이야! 축제 준비 위원회에 말해 둘게.',rw:{c:20}},
+ {i:1,t:'축제 초대장',in:['축제 초대장을 골목 끝까지 돌려야 하는데 다리가 후들후들…','노릇노릇 완벽한 빵 하나면 힘이 날 것 같아!'],goal:'우체부 아저씨에게 ★★★ 빵 배달',g:1,ev:(k,d)=>k==='dl'&&d.i===1&&d.q===3,out:'힘이 솟는다! 초대장은 내가 다 돌릴게. 네 이름도 꼭 적어 뒀어.',rw:{tix:1}},
+ {i:6,t:'사라진 리본',in:['큰일이야! 고양이들 축제 리본이 바람에 날아갔어.','골목 바닥에 반짝이는 게 보이면 주워 줄래? 별사탕처럼 반짝일 거야.'],goal:'별사탕 4개 줍기',g:4,ev:(k)=>k==='pick',out:'찾았다! 고양이들이 너한테 꼭 인사하고 싶대. 냐아~',rw:{c:30}},
+ {i:2,t:'축제 포스터',in:['축제 포스터를 그리는데 영감이 안 떠올라…','내가 좋아하는 포장에 빵을 담아 오면, 그 모습을 그려 볼게!'],goal:'화가 언니에게 좋아하는 포장으로 배달',g:1,ev:(k,d)=>k==='dl'&&d.i===2&&d.w===FAV[2],out:'바로 이거야! 포스터 한가운데에 너를 그려 넣었어.',rw:{tix:1}},
+ {i:4,t:'멈춘 시계탑',in:['허허, 골목 시계탑이 멈춰 버렸구나.','축제 시작 종을 울리려면 쉬지 않고 움직이는 힘이 필요해. 연달아 배달해 보련?'],goal:'콤보 4 만들기',g:4,max:true,ev:(k,d)=>k==='combo'?d.v:0,out:'째깍째깍! 시계탑이 다시 움직인다. 축제 날 종은 네가 울려 주렴.',rw:{c:35}},
+ {i:5,t:'옛 축제 레시피',in:['도서관 창고에서 100년 전 축제 레시피 책을 찾았어요!','“별 셋 빵을 구울 줄 아는 제빵사만 이 책을 읽을 수 있다” …라고 적혀 있네요.'],goal:'★★★ 빵 3개 굽기',g:3,ev:(k,d)=>k==='bake'&&d.q===3,out:'책이 반짝이며 펼쳐졌어요! 축제 날 이 레시피로 골목을 놀라게 해요.',rw:{c:40}},
+ {i:0,t:'골목 봄 축제!',in:['드디어 축제 날이야! 골목이 깃발로 가득하지?','오늘은 골목 사람들 모두에게 축제 빵을 나눠 주렴.'],goal:'이웃 4명에게 배달하기',g:4,set:true,ev:(k,d)=>k==='dl'?d.i:null,out:'',rw:{c:80,tix:2,item:'back:6'}}];
+let helpWait=false;function dayCards(){if($('#help').classList.contains('show')){helpWait=true;return}attCheck();sitCard();storyCheck()}
+const nbC=i=>(NB[i]&&NB[i].c)||'#e9b46e',NBE={0:'🌷',1:'✉️',2:'🎨',4:'🕰️',5:'📚',6:'🐈'};
+function storyLine(){if(story.ch>=STORY.length)return story.ch===7?'🎉 골목 봄 축제 완료! 다음 이야기는 곧…':'';const C=STORY[story.ch];if(story.st!==1)return`📖 다음 이야기: ${dayN>story.last||story.ch===0?'곧 시작':'내일 계속'}`;return`📖 ${C.t}: ${C.goal} (${Math.min(story.n,C.g)}/${C.g})`}
+function storyCheck(){if(story.ch>=STORY.length||story.st===1)return;if(story.ch>0&&dayN<=story.last)return;const C=STORY[story.ch],h=HOUSES[C.i];story.st=1;story.n=0;story.set=[];save();if(story.ch===6)buildFestival();
+ showCard(`<div class="stp"><i style="background:${nbC(C.i)}">${NBE[C.i]||'🍞'}</i><div><small>골목 이야기 ${story.ch+1}/7</small><b>${C.t}</b></div></div><p><b>${h.who}</b></p>${C.in.map(x=>`<p>“${x}”</p>`).join('')}<div class="sgoal">📖 ${C.goal}</div>`,'맡겨 주세요!',()=>renderGoal())}
+function storyEv(k,d={}){if(story.st!==1||story.ch>=STORY.length)return;const C=STORY[story.ch],r=C.ev(k,d);if(r==null||r===false||(!C.set&&r===0))return;
+ if(C.set){if(story.set.includes(r))return;story.set.push(r);story.n=story.set.length}else if(C.max)story.n=Math.max(story.n,r);else story.n++;
+ renderGoal();if(story.n<C.g){save();return}
+ story.st=0;story.last=dayN;const ch=story.ch;story.ch++;const w=C.rw;if(w.c){coins+=w.c;syncCoins()}if(w.tix)tix+=w.tix;if(w.item)owned.add(w.item);addXP(20);save();checkAch();
+ setTimeout(()=>{sfx.yay();vib([30,50,30]);
+  if(ch===6){for(let k=0;k<6;k++)setTimeout(()=>fxAt(new THREE.Vector3(P.pos.x+(Math.random()-.5)*4,2.5,P.pos.z),['✿','✦','♪','❀'][k%4],5,['#e86f5a','#f2c94c','#7fb7a4','#f6b8cc'][k%4]),k*250);
+   showCard(`<div class="capball sitb">🎉</div><h2 class="cap">골목 봄 축제 대성공!</h2><p>골목 사람들이 모두 ${esc(myName||'반죽이')}의 빵을 먹고 웃었어요. 시계탑 종이 울리고, 하늘엔 꽃잎이 날려요.</p><p>선물: 동전 80 · 캡슐권 2장 · <b>축제 깃발</b>(등 꾸미기)</p><p style="font-size:15px;color:#8a7a8f">그런데 축제가 끝난 밤, 빵집 앞에 작은 발자국이… <b>다음 이야기는 곧!</b></p>`,'최고예요!')}
+  else showCard(`<div class="stp"><i style="background:${nbC(C.i)}">${NBE[C.i]||'🍞'}</i><div><small>이야기 ${ch+1}/7 완료</small><b>${C.t}</b></div></div><p>“${C.out}”</p><p>선물: ${w.c?`동전 ${w.c}`:''}${w.tix?`캡슐권 ${w.tix}장`:''} · 경험치 20</p><p style="font-size:15px;color:#8a7a8f">다음 이야기는 내일(다음 영업일)에 이어져요.</p>`,'좋아요')},900)}
+let festOn=false;
+function buildFestival(){if(festOn)return;festOn=true;const g=new THREE.Group();scene.add(g);const cols=['#e86f5a','#f2c94c','#7fb7a4','#f6b8cc','#8a7bd1'];
+ for(let x0=-20;x0<20;x0+=8){const pts=[];for(let j=0;j<=16;j++){const t=j/16;pts.push(new THREE.Vector3(x0+t*8,3.9-Math.sin(t*Math.PI)*.5,-3.25))}g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:'#3b2c4a'})));
+  for(let j=1;j<16;j+=2){const q=pts[j],m=add(g,new THREE.ConeGeometry(.16,.34,3),cols[(j>>1)%5],q.x,q.y-.2,q.z,null,[Math.PI,0,0]);m.scale.z=.25;m.castShadow=false}}
+ for(const x of [-16,-4,10])for(const s of [-1,1]){add(g,Cyl(.005,.005,.3,3),'#3b2c4a',x+s*.25,3.15,3.9);const l=add(g,Sph(.14,10,8),glow(cols[(x+20+s)%5|0]||'#e86f5a',.8),x+s*.25,2.92,3.9,[1,1.25,1]);l.castShadow=false}}
+function pickSit(){if(sit.d===dayN)return;sit={d:dayN,k:'',shown:false};if(dayN>=2&&Math.random()<.75){const ks=Object.keys(SIT);sit.k=ks[Math.floor(Math.random()*ks.length)]}save()}
+function sitCard(){if(!sit.k||sit.d!==dayN||sit.shown)return;sit.shown=true;save();const [ic,n,d]=SIT[sit.k];showCard(`<div class="capball sitb">${ic}</div><h2 class="cap">오늘의 골목: ${n}</h2><p style="text-align:center">${d}</p>`,'좋아요')}
+const upP=u=>S_('sale')?Math.round(u.p*.8):u.p,capP=()=>S_('sale')?15:25;
+const ordT=bulk=>Math.round(((bulk?100:70)+(weather===2?20:0))*(S_('slow')?1.4:S_('rush')?.8:1));
 const FEAT={book:['수첩',()=>tot.dl>=1],req:['손님 요청',()=>tot.dl>=2],shop:['장터',()=>tot.dl>=3]};let featSeen=null;
 const featOn=k=>dayN>1||lv>1||FEAT[k][1]();
 function updFeat(){const st={};for(const k in FEAT)st[k]=featOn(k);$('#bNb').classList.toggle('hid',!st.book);$('#bShop').classList.toggle('hid',!st.shop);
@@ -683,9 +735,9 @@ function deliver(i){const h=HOUSES[i];h.open=1.6;sfx.bell();if(NB[i])h.nbT=3;
  const it=tray.splice(k,1)[0];fillTray();const q=it.q||1;
  const hot=h.order.t/h.order.tm>.5;combo++;stat.best=Math.max(stat.best,combo);if(it.p)stat.perf++;
  const gold=!!(ev&&ev.k==='gold');
- let g=2+q+(it.p?2:0)+(hot?2:0)+Math.min(5,combo-1)+(weather===1?1:0);const rq=h.order.req,reqOk=rq==='hot'?hot:rq==='star'?q===3:rq==='wrap'?it.w===FAV[i]:false,favW=it.w===FAV[i];g+=(reqOk?3:0)+(favW&&!reqOk?1:0)+BREAD[it.b].v;const vipOk=!!(h.order.vip&&q===3);if(vipOk)g+=15;const spOk=!!(h.order.sp&&q===3&&it.w===FAV[i]);if(spOk){g+=10;tix++;setTimeout(()=>toast('단골 부탁 성공! 캡슐권 +1'),900)}if(it.gold)g*=2;
+ let g=2+q+(it.p?2:0)+(hot?2:0)+Math.min(5,combo-1)+(weather===1?1:0);const rq=h.order.req,reqOk=rq==='hot'?hot:rq==='star'?q===3:rq==='wrap'?it.w===FAV[i]:false,favW=it.w===FAV[i];g+=(reqOk?3:0)+(favW&&!reqOk?1:0)+BREAD[it.b].v;const vipOk=!!(h.order.vip&&q===3);if(vipOk)g+=15;g+=(S_('oven')?2:0)+(S_('rush')?3:0);const spOk=!!(h.order.sp&&q===3&&it.w===FAV[i]);if(spOk){g+=10;tix++;setTimeout(()=>toast('단골 부탁 성공! 캡슐권 +1'),900)}if(it.gold)g*=2;
  h.order.n--;const done=h.order.n<=0;if(done&&h.order.bulk)g+=5;if(gold)g*=2;
- coins+=g;stat.earn+=g;syncCoins();tot.dl++;tot.combo=Math.max(tot.combo,combo);dm().dl++;dm().combo=Math.max(dm().combo,combo);updFeat();checkAch();addXP(8+q*4+BREAD[it.b].v*2+(vipOk?15:0)+(it.gold?10:0));
+ coins+=g;stat.earn+=g;syncCoins();tot.dl++;tot.combo=Math.max(tot.combo,combo);storyEv('dl',{i,q,w:it.w});storyEv('combo',{v:combo});dm().dl++;dm().combo=Math.max(dm().combo,combo);updFeat();checkAch();addXP(8+q*4+BREAD[it.b].v*2+(vipOk?15:0)+(it.gold?10:0));
  const tags=[it.gold?'황금빵':'',vipOk?'미식가 감동':'',spOk?'단골 부탁':'',reqOk?'요청 성공':'',favW&&!reqOk?'좋아하는 포장':'',it.p?'노릇':'',hot?'따끈':'',combo>1?`콤보 ${combo}`:'',weather===1?'비 수당':'',done&&h.order.bulk?'단체':'',gold?'황금 ×2':''].filter(Boolean);
  toast(`+${g}${tags.length?' · '+tags.join(' · '):''}`);setTimeout(sfx.coin,250);
  if(!done){say(h,`하나 더 부탁해요! (${h.order.n}개 남음)`);sfx.talk();renderOrders();return}
@@ -697,7 +749,7 @@ function deliver(i){const h=HOUSES[i];h.open=1.6;sfx.bell();if(NB[i])h.nbT=3;
  if(!daily.done&&daily.n>=5){daily.done=true;daily.streak=daily.last===yday()?daily.streak+1:1;daily.last=today();const bonus=Math.min(50,15+daily.streak*5);coins+=bonus;stat.earn+=bonus;syncCoins();setTimeout(()=>{toast(`오늘 목표 달성! 보너스 ${bonus}`);sfx.yay()},1500)}
  renderOrders();renderGoal();
  if(dd>=8)setTimeout(dayEnd,2400)}
-function renderGoal(){renderOrders();$('#goal').textContent=`${dayN}일째 · ${WEA[weather]} · 배달 ${dd}/8`+(daily.done?` · 목표 완료`:` · 오늘 목표 ${daily.n}/5`)+(combo>1?` · 콤보 ${combo}`:'');save()}
+function renderGoal(){renderOrders();const sl=$('#sline');if(sl){const t=storyLine(),st=sit.k&&sit.d===dayN?`${SIT[sit.k][0]} 오늘: ${SIT[sit.k][1]}`:'';sl.innerHTML=(t?`<div>${t}</div>`:'')+(st?`<div class="sit">${st}</div>`:'')}$('#goal').textContent=`${dayN}일째 · ${WEA[weather]} · 배달 ${dd}/8`+(daily.done?` · 목표 완료`:` · 오늘 목표 ${daily.n}/5`)+(combo>1?` · 콤보 ${combo}`:'');save()}
 /* ---------- 이웃 교감 ---------- */
 function addHeart(i,n){const before=hearts[i]||0,hv=Math.min(5,before+n);hearts[i]=hv;for(let lv=before+1;lv<=hv;lv++)if(LETTER[lv]){const L=lv;setTimeout(()=>letter(i,L),1400)}save();return hv}
 function piece(i){if((hearts[i]||0)>=5)return false;hp[i]=(hp[i]||0)+1;if(hp[i]>=2){hp[i]=0;const hv=addHeart(i,1);setTimeout(()=>{toast(`하트 조각이 모였어요! ${HOUSES[i].who} ♥${hv}`);sfx.yay()},900);return true}save();return true}
@@ -777,7 +829,7 @@ function letter(i,lv){const L=LETTER[lv],h=HOUSES[i];coins+=L.g;stat.earn+=L.g;s
 function dayEnd(){if(dd<8||modal.dataset.day==='1')return;modal.dataset.day='1';sfx.yay();
  showCard(`<h2>${dayN}일째 장사 끝!</h2><table class="st"><tr><td>배달</td><td>${dd}번</td></tr><tr><td>노릇노릇 완벽</td><td>${stat.perf}개</td></tr><tr><td>최고 콤보</td><td>${stat.best}</td></tr><tr><td>날씨</td><td>${WEA[weather]}</td></tr><tr><td>오늘 번 동전</td><td>${stat.earn}</td></tr><tr><td>모은 동전</td><td>${coins}</td></tr></table><p style="font-size:16px">골목에 아침이 밝았어요. 내일 새벽에도 빵 냄새를 기다릴게요!</p>`,'다음 날 새벽으로',()=>{
   modal.dataset.day='';dayN++;dd=0;stat={perf:0,best:0,earn:0};combo=0;HOUSES.forEach(h=>h.order=null);endEvent();
-  setWeather(Math.random()<.4?0:1+Math.floor(Math.random()*3));newOrder();newOrder();renderGoal();toast(`${dayN}일째 새벽 · ${WEA[weather]}`)})}
+  setWeather(Math.random()<.4?0:1+Math.floor(Math.random()*3));newOrder();newOrder();pickSit();renderGoal();toast(`${dayN}일째 새벽 · ${WEA[weather]}`);setTimeout(dayCards,600)})}
 let bookTab='ms';
 function bookHtml(t){const tabs=`<div class="tabs">${[['ms','미션'],['nb','이웃'],['bread','도감'],['ach','업적']].map(([k,n])=>`<button data-tab="${k}" class="${k===t?'on':''}">${n}${(k==='ach'&&ACH.some(a=>!ach.includes(a[0])&&a[3]()))||(k==='ms'&&missions().some(m=>!m.c&&msVal(m)>=m.g))?' <i class="nd"></i>':''}</button>`).join('')}</div>`;let body='';
  if(t==='ms'){const ms=missions(),all=ms.every(m=>m.c);body=`<p style="font-size:15px;margin:0 0 6px">매일 새로운 미션 3개! 다 끝내면 캡슐권을 드려요.</p>`+ms.map((m,j)=>{const v=Math.min(m.g,msVal(m));return`<div class="ach${m.c?' got':''}"><div><b>${msTxt(m)}</b><small>${v}/${m.g}</small></div>${m.c?'<span>받음</span>':v>=m.g?`<button class="b main" data-ms="${j}">${COIN}15</button>`:`<span>${COIN}15</span>`}</div>`}).join('')+`<p style="font-size:15px;margin:8px 0 0">${all?'오늘 미션 완료! 내일 또 만나요 🌅':'3개 모두 완료 보너스: 캡슐권 1장'}</p>`}
@@ -806,7 +858,7 @@ function renderLv(){$('#lvn').textContent='Lv'+lv;$('#lvb').style.width=Math.min
 function addXP(n){xp+=n;while(xp>=need(lv)){xp-=need(lv);lv++;levelUp(lv)}renderLv();save()}
 function levelUp(l){coins+=20;tix+=1+({10:2,12:2,15:3,20:5}[l]||0);syncCoins();checkAch();const r=LVR[l];setTimeout(()=>{sfx.yay();showCard(`<div class="capball lvb">Lv${l}</div><h2 class="cap">빵집 레벨 ${l}!</h2><p>${r?`<b>${r}</b><br>`:''}선물: 동전 20개 + 꾸미기 캡슐권 1장</p><p style="font-size:15px;color:#8a7a8f">캡슐권은 장터에서 써요.</p>`,'좋아요!')},1000)}
 const optName=id=>{const [k,i]=id.split(':'),r=ROWS.find(r=>r.k===k);return r.l+' · '+(r.o?r.o[+i]:r.n?r.n[+i]:'새 색')};
-function capsule(){if(tix>0)tix--;else if(coins>=25)coins-=25;else{sfx.puff();toast(`동전 ${25-coins}개가 더 필요해요`);return}
+function capsule(){const cp=capP();if(tix>0)tix--;else if(coins>=cp)coins-=cp;else{sfx.puff();toast(`동전 ${cp-coins}개가 더 필요해요`);return}
  syncCoins();tot.cap++;dm().cap++;const id=CAPS[Math.floor(Math.random()*CAPS.length)],dup=owned.has(id);if(dup){coins+=8;syncCoins()}else owned.add(id);save();checkAch();closeShop();if(AU.c){const t=now();[0,.1,.2].forEach((d,j)=>tone(t+d,hz(76+j*3),.15,{type:'square',v:.04}))}setTimeout(sfx.yay,350);
  const [k,i]=id.split(':');
  showCard(`<div class="capball">${dup?'♪':'NEW'}</div><h2 class="cap">${dup?'이미 가진 꾸미기':'새 꾸미기!'}</h2><p style="font-size:24px;margin:4px 0">${optName(id)}</p>${dup?'<p>동전 8개로 바꿔 드렸어요.</p>':''}<p style="font-size:15px;color:#8a7a8f">캡슐 꾸미기 ${CAPS.filter(x=>owned.has(x)).length}/${CAPS.length}${tix?` · 남은 캡슐권 ${tix}장`:''}</p><div class="ans"><button data-a="1">${dup?'한 번 더!':'바로 입어 볼래요'}</button><button data-a="0">닫기</button></div>`,null,a=>{if(a!==1)return;if(dup)capsule();else{cfg[k]=+i;renderCard();rebuild();P.vy=4;toast('짠! 새 꾸미기')}})}
@@ -853,7 +905,7 @@ const HINT={mash:'눌러서 시작!',pulse:'점선에 딱 맞을 때!',shots:'�
 const stepsBar=(b,n)=>`<div class="steps">${[...RECIPE[b].map(s=>s.n),'굽기'].map((t,i)=>i===n?`<b>${i+1} ${t}</b>`:`<span>${i+1} ${t}</span>`).join('·')}</div>`;
 const DIR={L:'←',U:'↑',D:'↓',R:'→'};
 function goStep(i){if(!ov)return;ov.wait=0;ov.i=i;const B=BREAD[ov.b].n;let h='';
- if(i>=RECIPE[ov.b].length){ov.st='bake';const zw=ups.has('oven')?.24:.16,z=.2+Math.random()*(.72-zw);Object.assign(ov,{x:0,d:1,sp:.42+Math.random()*.25,z0:z,z1:z+zw});
+ if(i>=RECIPE[ov.b].length){ov.st='bake';const zw=ups.has('oven')?.24:.16,z=.2+Math.random()*(.72-zw);Object.assign(ov,{x:0,d:1,sp:(.42+Math.random()*.25)*(S_('oven')?1.5:1),z0:z,z1:z+zw});
   oven.innerHTML=`<h3>${B} 굽기<small>바늘이 점선 칸에 오면!</small></h3>${stepsBar(ov.b,i)}<div class="gauge"><div class="zone" style="left:${z*100}%;width:${zw*100}%"></div><div class="needle" id="nd"></div></div><button class="b main" id="take" style="width:100%">지금 꺼내기!</button><div class="res" id="res"></div>`;return}
  const S=RECIPE[ov.b][i];ov.st=S.m;ov.S=S;
  h=`<h3>${S.t}<small id="kt">${HINT[S.m]}</small></h3>${stepsBar(ov.b,i)}`;
@@ -926,7 +978,7 @@ function takeOut(){if(!ov||ov.st!=='bake'||ov.wait>0)return;const x=ov.x;let r;
  const b=ov.b,sc=ov.sc||[],prep=(sc.reduce((a,x)=>a+x,0)+.4*Math.max(0,3-sc.length))/3;closeOven();
  if(r==='burnt'){sfx.puff();toast('앗, 까맣게 탔어요');say(meL,'다시 해 볼까?')}
  else if(r==='raw'){sfx.puff();toast('아직 말랑말랑해요')}
- else{const q=Math.max(1,Math.min(3,(prep>=.8?3:prep>=.5?2:1)+(r==='p'?0:-1)));sfx.ding();P.vy=4;const gold=r==='p'&&q===3&&Math.random()<(lv>=7?.15:.08);const mk=tot.mk[b]||{n:0,best:0};mk.n++;mk.best=Math.max(mk.best,q);tot.mk[b]=mk;if(q===3){tot.s3++;dm().s3++}dm().bk[b]=(dm().bk[b]||0)+1;if(gold){tot.gold++;setTimeout(sfx.yay,200);fxAt(new THREE.Vector3(P.pos.x,1.6,P.pos.z),'✦',6,'#f2c94c')}checkAch();save();
+ else{const q=Math.max(1,Math.min(3,(prep>=.8?3:prep>=.5?2:1)+(r==='p'?0:-1)));sfx.ding();P.vy=4;const gold=r==='p'&&q===3&&Math.random()<(lv>=7?.15:.08)*(S_('gold')?2.5:1);const mk=tot.mk[b]||{n:0,best:0};mk.n++;mk.best=Math.max(mk.best,q);tot.mk[b]=mk;if(q===3){tot.s3++;dm().s3++}storyEv('bake',{q,b});dm().bk[b]=(dm().bk[b]||0)+1;if(gold){tot.gold++;setTimeout(sfx.yay,200);fxAt(new THREE.Vector3(P.pos.x,1.6,P.pos.z),'✦',6,'#f2c94c')}checkAch();save();
   ov={st:'wrap',it:{b,p:r==='p',q,gold}};oven.classList.add('show');
   oven.innerHTML=`<h3>${gold?'<span class="gd">✨ 황금빵!</span>':''}${starTxt(q)} ${gold?'':r==='p'?'노릇노릇 완벽!':'맛있게 구웠어요'}<small>어디에 담을까요?</small></h3><div class="wraps">${WRAP.map((w,k)=>`<button data-w="${k}"${k===lastW?' style="border-width:3px"':''}><i style="background:${w.c}"></i>${w.n}</button>`).join('')}</div><p style="font-size:15px;margin:2px 0 0;color:#8a7a8f">이웃마다 좋아하는 포장이 있어요 (수첩)</p>`}
 }
@@ -997,9 +1049,9 @@ const pickG=new THREE.Group();scene.add(pickG);const PICKS=[];let pickT=3;
 function pickSpawn(){const gold=Math.random()<.12;let x,z,k=0;do{const hw=Math.max(2,(cam.right-cam.left)/cam.zoom/2-1);x=Math.max(-21,Math.min(21,cL.x+(Math.random()*2-1)*hw));z=-2.2+Math.random()*5.3;k++}while(k<8&&Math.hypot(x-P.pos.x,z-P.pos.z)<1.8);
  const m=new THREE.Mesh(pickGeo,glow(gold?'#ffb43a':'#ffe58a',gold?1:.6));m.material.transparent=true;m.scale.setScalar(gold?.78:.6);m.position.set(x,.6,z);m.castShadow=true;pickG.add(m);
  const rg=new THREE.Mesh(pickRing,new THREE.MeshBasicMaterial({color:gold?'#ffb43a':'#fff2b0',transparent:true,opacity:.5,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.set(x,.02,z);pickG.add(rg);PICKS.push({m,rg,gold,t:0,life:24})}
-function pickTick(dt){pickT-=dt;if(pickT<=0){pickT=4+Math.random()*4;if(PICKS.length<3)pickSpawn()}
+function pickTick(dt){pickT-=dt;if(pickT<=0){pickT=S_('candy')?1.2+Math.random()*1.5:4+Math.random()*4;if(PICKS.length<(S_('candy')?6:3))pickSpawn()}
  for(let k=PICKS.length-1;k>=0;k--){const o=PICKS[k];o.t+=dt;const m=o.m;m.rotation.y=Math.sin(o.t*2)*.6;m.rotation.z=Math.sin(o.t*1.3)*.2;m.position.y=.6+Math.sin(o.t*3)*.1;const fade=Math.max(0,Math.min(1,o.t*3,(o.life-o.t)/2));m.material.opacity=fade;o.rg.material.opacity=fade*(.35+Math.sin(o.t*4)*.15);o.rg.scale.setScalar(1+Math.sin(o.t*4)*.12);
-  if(Math.hypot(m.position.x-P.pos.x,m.position.z-P.pos.z)<.75&&P.y<.9){const c=o.gold?5:1;coins+=c;stat.earn+=c;syncCoins();sfx.coin();fxAt(m.position.clone().setY(1.2),o.gold?'✦':'+'+c,o.gold?5:2,o.gold?'#ffb43a':'#f2c94c');if(o.gold)toast('황금 별사탕! 동전 +5');dm().pick=(dm().pick||0)+1;tot.pick=(tot.pick||0)+1;addXP(2);checkAch();o.life=0}
+  if(Math.hypot(m.position.x-P.pos.x,m.position.z-P.pos.z)<.75&&P.y<.9){const c=o.gold?5:1;coins+=c;stat.earn+=c;syncCoins();sfx.coin();fxAt(m.position.clone().setY(1.2),o.gold?'✦':'+'+c,o.gold?5:2,o.gold?'#ffb43a':'#f2c94c');if(o.gold)toast('황금 별사탕! 동전 +5');dm().pick=(dm().pick||0)+1;storyEv('pick');tot.pick=(tot.pick||0)+1;addXP(2);checkAch();o.life=0}
   if(o.t>=o.life){pickG.remove(m);pickG.remove(o.rg);m.material.dispose();o.rg.material.dispose();PICKS.splice(k,1)}}}
 const OCC=[];let occN=-1;const _b=new THREE.Box3(),_v=new THREE.Vector3();
 function occScan(){occN=scene.children.length;scene.children.forEach(o=>{if(o.userData.occ||o===me.root||!(o.isGroup||o.isMesh)||o.isPoints)return;o.userData.occ=1;_b.setFromObject(o);if(_b.isEmpty())return;const sz=_b.getSize(_v);if(_b.max.z<2.8||sz.x>4||sz.y<.5)return;
@@ -1017,7 +1069,7 @@ function loop(t){const rdt=(t-last)/1000,dt=Math.min(.05,rdt);last=t;T+=dt;
   if(ov){ovTick(dt);P.yaw=lerpA(P.yaw,Math.PI,.2)}
   const paused=!!ov||modal.classList.contains('show')||$('#help').classList.contains('show')||shop.classList.contains('show');
   if(!paused&&dd<8){
-   orderCD-=dt;if(orderCD<=0){orderCD=10+Math.random()*8;if(HOUSES.filter(h=>h.order).length<3){newOrder();sfx.tick()}}
+   orderCD-=dt;if(orderCD<=0){orderCD=(S_('rush')?6:10)+Math.random()*(S_('rush')?4:8);if(HOUSES.filter(h=>h.order).length<3){newOrder(S_('bulk')&&Math.random()<.5?{bulk:true}:{});sfx.tick()}}
    HOUSES.forEach((h,i)=>{if(h.order){h.order.t-=dt;if(h.order.t<=0)expire(i)}});
    tickAcc+=dt;if(tickAcc>.25){tickAcc=0;tickTimers()}
    if(ev&&ev.k==='gold'){ev.t-=dt;evb.textContent=`황금 반죽 타임! 동전 2배 · ${Math.ceil(ev.t)}초`;evbT=1;if(ev.t<=0){ev=null;banner('황금 타임 끝!',1.5)}}
@@ -1071,14 +1123,14 @@ function loop(t){const rdt=(t-last)/1000,dt=Math.min(.05,rdt);last=t;T+=dt;
 /* ---------- 장터 ---------- */
 const spd=()=>ups.has('bike')?5:3.6;
 const shop=$('#shop');
-function renderShop(){const it=u=>{const lk=u.lv&&lv<u.lv;return`<div class="it"><div>${u.n}<small>${u.d}</small></div>${ups.has(u.k)?'<button class="b" disabled>가졌어요</button>':lk?`<button class="b" disabled>Lv${u.lv}</button>`:`<button class="b main" data-u="${u.k}"><span class="pr" style="color:#fff">${COIN}${u.p}</span></button>`}</div>`};
+function renderShop(){const it=u=>{const lk=u.lv&&lv<u.lv;return`<div class="it"><div>${u.n}<small>${u.d}</small></div>${ups.has(u.k)?'<button class="b" disabled>가졌어요</button>':lk?`<button class="b" disabled>Lv${u.lv}</button>`:`<button class="b main" data-u="${u.k}"><span class="pr" style="color:#fff">${COIN}${upP(u)}</span></button>`}</div>`};
  shop.innerHTML=`<h3>골목 장터 <button class="b" id="shX" style="min-height:36px;font-size:17px">닫기</button></h3>
- <div class="it capit"><div>🎁 꾸미기 캡슐<small>꽃관·산타·고양이 귀·천사 날개… ${CAPS.length}가지 중 하나 (${CAPS.filter(x=>owned.has(x)).length}/${CAPS.length})</small></div><button class="b main" data-cap="1">${tix?`캡슐권 ${tix}장`:`<span class="pr" style="color:#fff">${COIN}25</span>`}</button></div>
+ <div class="it capit"><div>🎁 꾸미기 캡슐<small>꽃관·산타·고양이 귀·천사 날개… ${CAPS.length}가지 중 하나 (${CAPS.filter(x=>owned.has(x)).length}/${CAPS.length})</small></div><button class="b main" data-cap="1">${tix?`캡슐권 ${tix}장`:`<span class="pr" style="color:#fff">${COIN}${capP()}</span>`}</button></div>
  <h4>빵집 도구</h4>${UPG.filter(u=>!u.lv).map(it).join('')}<h4>가게 꾸미기</h4>${UPG.filter(u=>u.lv).map(it).join('')}<p style="font-size:16px;font-weight:400;margin:8px 0 0">새 모자·안경·목걸이는 레시피 카드에서 살 수 있어요.</p>`}
 function closeShop(){shop.classList.remove('show')}
 $('#bShop').addEventListener('click',()=>{audioInit();sfx.tok();closeOven();renderShop();shop.classList.toggle('show')});
 shop.addEventListener('click',e=>{if(e.target.id==='shX'){sfx.tok();closeShop();return}if(e.target.closest('[data-cap]')){audioInit();capsule();return}const b=e.target.closest('[data-u]');if(!b)return;const u=UPG.find(x=>x.k===b.dataset.u);
- if(u.lv&&lv<u.lv){sfx.puff();toast(`빵집 레벨 ${u.lv}에 열려요`);return}if(coins<u.p){sfx.puff();toast(`동전 ${u.p-coins}개가 더 필요해요`);return}coins-=u.p;ups.add(u.k);syncCoins();sfx.yay();toast(`${u.n} 장만!`);applyUps();renderShop()});
+ if(u.lv&&lv<u.lv){sfx.puff();toast(`빵집 레벨 ${u.lv}에 열려요`);return}if(coins<upP(u)){sfx.puff();toast(`동전 ${upP(u)-coins}개가 더 필요해요`);return}coins-=upP(u);ups.add(u.k);syncCoins();sfx.yay();toast(`${u.n} 장만!`);applyUps();renderShop()});
 let flowersOn=false;const decorOn={};
 function buildDecor(k){if(decorOn[k])return;decorOn[k]=1;const bx=bakeDoor.x,fz=-3.68;
  if(k==='table'){const g=new THREE.Group();g.position.set(bx-2.7,0,-2.75);scene.add(g);add(g,Cyl(.42,.42,.06,20),'#fff8ea',0,.75,0);add(g,Cyl(.05,.07,.75,8),'#3b2c4a',0,.38,0);for(const s of [-1,1]){add(g,Box(.36,.06,.36),'#e86f5a',s*.72,.45,0);add(g,Box(.36,.42,.06),'#e86f5a',s*.72,.68,-.17);for(const t of [-1,1])add(g,Box(.04,.45,.04),'#3b2c4a',s*.72+t*.14,.22,0)}add(g,Cyl(.07,.06,.12,10),'#ffffff',.12,.84,.05);add(g,Sph(.1,10,8),'#c47e3e',-.14,.83,-.04,[1.2,.6,1])}
