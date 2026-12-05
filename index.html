@@ -238,6 +238,7 @@ h2.cap{text-align:center}
 #stars::after{content:'';position:absolute;right:16%;top:10%;width:34px;height:34px;border-radius:50%;box-shadow:-9px 5px 0 0 #fff3c4;transform:rotate(-20deg)}
 @keyframes tw{to{filter:brightness(1.5)}}
 .pick button.se{background:#fff3f7}
+.bk.cr .ce{display:block;font-size:30px;line-height:1.2;height:40px}.bk.cr .lk{opacity:.8}.bk.cr .lk .ce{filter:grayscale(1);opacity:.4}
 </style>
 </head>
 <body>
@@ -273,6 +274,7 @@ h2.cap{text-align:center}
     <p><b>⑤ 골목 놀이</b> 이웃·화분·가로등·나무통·빨래·참새를 톡 눌러 보세요. 숨은 동전이 있을지도! 오른쪽 아래 <b>안녕·폴짝·춤</b>으로 인사하면 이웃이 반응해요. 이웃을 하루 한 번 쓰다듬으면 하트 조각(2개 = ♥1).</p>
     <p><b>⑥ 요청과 포장</b> 손님이 "따끈하게", "별 셋", "리본 상자에" 같은 요청을 하면 맞춰 주세요. 보너스! 빵을 다 구우면 포장을 골라요. 이웃마다 좋아하는 포장이 있어요(이웃 수첩).</p>
     <p><b>⑦ 성장</b> 배달하면 경험치가 쌓여 <b>빵집 레벨</b>이 올라요. 레벨마다 새 빵·가게 꾸미기·미식가 손님이 열려요. 장터의 <b>꾸미기 캡슐</b>로 꽃관·산타 모자 같은 꾸미기를 모으고, <b>수첩</b>에서 빵 도감과 업적 보상을 챙겨요. ★★★ 노릇노릇한 빵은 가끔 <b>✨황금빵</b>이 돼요(동전 2배)!</p>
+    <p><b>⑫ 골목 친구 도감</b> 골목에 나비·참새·길냥이 같은 친구들이 나타나요. <b>톡 누르면</b> 도감에 기록! 너무 가까이 걸어가면 도망가요. 계절·시간·날씨마다 나오는 친구가 달라요(새벽에만, 비 오는 날에만…). 도감을 채우면 캡슐권!</p>
     <p><b>⑪ 시간과 계절</b> 골목은 실제 시간을 따라가요. 저녁엔 노을, 밤엔 별과 가로등. 계절마다 풍경(벚꽃·해바라기와 반딧불·낙엽과 호박·눈사람)과 날씨가 바뀌고, <b>계절 한정 빵</b>이 하나씩 나와요.</p>
     <p><b>⑩ 골목 이야기·출석·오늘의 골목</b> 영업일마다 이웃의 이야기가 한 장씩 이어져요(축제까지 7장!). 매일 들르면 출석 선물이 커지고, 7일째엔 한정 꾸미기. 날마다 화덕의 날·별사탕 비·장터 세일 같은 골목 상황이 생겨요.</p>
     <p><b>⑨ 별사탕</b> 골목 바닥에 가끔 반짝이는 별사탕이 떨어져 있어요. 바닥을 톡 눌러 걸어가서 주우면 동전과 경험치! 주황색 황금 별사탕은 동전 5개.</p>
@@ -315,18 +317,18 @@ const PRICE={'bake:4':40,'top:5':25,'hat:4':30,'hat:5':50,'shape:4':60,'shape:5'
 const SPEC={'hat:14':'출석 7일','back:6':'골목 이야기'};
 const CAPS=['eye:6','eye:7','mouth:6','mouth:7','cheek:3','top:8','hat:8','hat:9','hat:10','hat:11','hat:13','face:3','face:5','face:6','neck:3','neck:4','neck:5','back:2','back:4','back:5'];
 const UPG=[{k:'table',n:'야외 테이블',d:'빵집 앞에 테이블과 의자',p:60,lv:3},{k:'lights',n:'반짝 전구 줄',d:'빵집 앞에 알록달록 전구',p:50,lv:3},{k:'board',n:'칠판 메뉴판',d:'오늘의 빵 입간판',p:35,lv:3},{k:'display',n:'빵 진열대',d:'진열창에 빵이 가득',p:45,lv:4},{k:'bench',n:'골목 벤치',d:'쉬어 가는 나무 벤치',p:40,lv:5},{k:'fountain',n:'작은 분수',d:'골목에 졸졸 분수 (톡 해 봐요)',p:120,lv:6},{k:'oven',n:'넓은 오븐창',d:'노릇노릇 완벽 구간이 넓어져요',p:40},{k:'tray',n:'큰 쟁반',d:'빵을 4개까지 올려요',p:60},{k:'bike',n:'통통 운동화',d:'골목을 더 빨리 다녀요',p:80},{k:'flower',n:'골목 꽃길',d:'골목 양옆에 꽃이 피어요',p:30}];
-let owned=new Set(),ups=new Set(),daily={d:'',n:0,done:false,streak:0,last:'',pet:[],poke:[],found:0,ask:[],dance:0},hearts={},hp={},dayN=1,weather=0,xp=0,lv=1,tix=0,tot={dl:0,s3:0,gold:0,combo:0,found:0,cap:0,mk:{}},ach=[],story={ch:0,st:0,n:0,last:0,set:[]},att={d:'',n:0},sit={d:0,k:'',shown:false};
+let owned=new Set(),ups=new Set(),daily={d:'',n:0,done:false,streak:0,last:'',pet:[],poke:[],found:0,ask:[],dance:0},hearts={},hp={},dayN=1,weather=0,xp=0,lv=1,tix=0,tot={dl:0,s3:0,gold:0,combo:0,found:0,cap:0,mk:{}},ach=[],story={ch:0,st:0,n:0,last:0,set:[]},att={d:'',n:0},sit={d:0,k:'',shown:false},crit={f:{},hint:0};
 const COIN='<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#f2c94c" stroke="#3b2c4a" stroke-width="2"/><path d="M7 10h6M10 7v6" stroke="#3b2c4a" stroke-width="2"/></svg>';
 const locked=(k,i)=>(!!PRICE[k+':'+i]||CAPS.includes(k+':'+i)||!!SPEC[k+':'+i])&&!owned.has(k+':'+i);
 const lockTag=(k,i)=>PRICE[k+':'+i]||SPEC[k+':'+i]||'캡슐';
 const randCfg=()=>{const c={};KEYS.forEach(k=>{let i;do i=Math.floor(Math.random()*LIM[k]);while(locked(k,i));c[k]=i});return c};
 const dstr=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();const today=()=>dstr(new Date()),yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
 let cfg={...DEF},myName='',coins=0,delivered=0;
-try{const s=JSON.parse(localStorage.getItem('dawnbake')||'null');if(s){KEYS.forEach(k=>{if(Number.isInteger(s.cfg?.[k])&&s.cfg[k]<LIM[k])cfg[k]=s.cfg[k]});myName=String(s.name||'').slice(0,8);coins=Math.max(0,+s.coins||0);owned=new Set((s.owned||[]).filter(x=>PRICE[x]||CAPS.includes(x)||SPEC[x]));ups=new Set((s.ups||[]).filter(x=>UPG.some(u=>u.k===x)));if(s.daily&&typeof s.daily==='object')daily={...daily,...s.daily};if(s.hearts&&typeof s.hearts==='object')for(const k in s.hearts){const v=Math.floor(+s.hearts[k]);if(v>0)hearts[k]=Math.min(5,v)}if(s.hp&&typeof s.hp==='object')for(const k in s.hp)hp[k]=Math.min(1,Math.max(0,Math.floor(+s.hp[k])||0));dayN=Math.max(1,Math.floor(+s.dayN)||1);weather=[0,1,2,3,4].includes(s.weather)?s.weather:0;if(s.prog&&typeof s.prog==='object'){xp=Math.max(0,+s.prog.xp||0);lv=Math.max(1,Math.min(30,Math.floor(+s.prog.lv)||1));tix=Math.max(0,Math.floor(+s.prog.tix)||0);if(s.prog.tot&&typeof s.prog.tot==='object')tot={...tot,...s.prog.tot,mk:{...(s.prog.tot.mk||{})}};if(Array.isArray(s.prog.ach))ach=s.prog.ach.filter(x=>typeof x==='string')}if(s.story&&typeof s.story==='object'){story={...story,...s.story};story.ch=Math.max(0,Math.min(7,story.ch|0));if(!Array.isArray(story.set))story.set=[]}if(s.att&&typeof s.att==='object')att={d:String(s.att.d||''),n:Math.max(0,Math.min(7,s.att.n|0))};if(s.sit&&typeof s.sit==='object')sit={d:s.sit.d|0,k:String(s.sit.k||''),shown:!!s.sit.shown}}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('dawnbake')||'null');if(s){KEYS.forEach(k=>{if(Number.isInteger(s.cfg?.[k])&&s.cfg[k]<LIM[k])cfg[k]=s.cfg[k]});myName=String(s.name||'').slice(0,8);coins=Math.max(0,+s.coins||0);owned=new Set((s.owned||[]).filter(x=>PRICE[x]||CAPS.includes(x)||SPEC[x]));ups=new Set((s.ups||[]).filter(x=>UPG.some(u=>u.k===x)));if(s.daily&&typeof s.daily==='object')daily={...daily,...s.daily};if(s.hearts&&typeof s.hearts==='object')for(const k in s.hearts){const v=Math.floor(+s.hearts[k]);if(v>0)hearts[k]=Math.min(5,v)}if(s.hp&&typeof s.hp==='object')for(const k in s.hp)hp[k]=Math.min(1,Math.max(0,Math.floor(+s.hp[k])||0));dayN=Math.max(1,Math.floor(+s.dayN)||1);weather=[0,1,2,3,4].includes(s.weather)?s.weather:0;if(s.crit&&typeof s.crit==='object'){const f={};if(s.crit.f&&typeof s.crit.f==='object')for(const k in s.crit.f)if(/^\d+$/.test(k))f[k]=Math.max(0,Math.floor(+s.crit.f[k])||0);crit={f,hint:s.crit.hint?1:0}}if(s.prog&&typeof s.prog==='object'){xp=Math.max(0,+s.prog.xp||0);lv=Math.max(1,Math.min(30,Math.floor(+s.prog.lv)||1));tix=Math.max(0,Math.floor(+s.prog.tix)||0);if(s.prog.tot&&typeof s.prog.tot==='object')tot={...tot,...s.prog.tot,mk:{...(s.prog.tot.mk||{})}};if(Array.isArray(s.prog.ach))ach=s.prog.ach.filter(x=>typeof x==='string')}if(s.story&&typeof s.story==='object'){story={...story,...s.story};story.ch=Math.max(0,Math.min(7,story.ch|0));if(!Array.isArray(story.set))story.set=[]}if(s.att&&typeof s.att==='object')att={d:String(s.att.d||''),n:Math.max(0,Math.min(7,s.att.n|0))};if(s.sit&&typeof s.sit==='object')sit={d:s.sit.d|0,k:String(s.sit.k||''),shown:!!s.sit.shown}}}catch(e){}
 KEYS.forEach(k=>{if(locked(k,cfg[k]))cfg[k]=DEF[k]});
 if(daily.d!==today()){if(daily.last!==yday()&&daily.last!==today())daily.streak=0;daily={...daily,d:today(),n:0,done:false,pet:[],poke:[],found:0,ask:[],dance:0,ms:null,m:null}}
 ['pet','poke','ask'].forEach(k=>{if(!Array.isArray(daily[k]))daily[k]=[]});daily.found=+daily.found||0;daily.dance=+daily.dance||0;
-const save=()=>{try{localStorage.setItem('dawnbake',JSON.stringify({cfg,name:myName,coins,owned:[...owned],ups:[...ups],daily,hearts,hp,prog:{xp,lv,tix,tot,ach},story,att,sit,dayN,weather}))}catch(e){}};
+const save=()=>{try{localStorage.setItem('dawnbake',JSON.stringify({cfg,name:myName,coins,owned:[...owned],ups:[...ups],daily,hearts,hp,prog:{xp,lv,tix,tot,ach},story,att,sit,dayN,weather,crit}))}catch(e){}};
 const BREAD=[{n:'식빵',v:0,lv:1},{n:'크루아상',v:0,lv:1},{n:'소금빵',v:0,lv:1},{n:'단팥빵',v:0,lv:1},{n:'멜론빵',v:2,lv:2},{n:'도넛',v:2,lv:4},{n:'바게트',v:3,lv:6},{n:'딸기 케이크',v:5,lv:8},{n:'붕어빵',v:3,lv:2,se:3},{n:'벚꽃 찹쌀빵',v:3,lv:2,se:0},{n:'빙수 크림빵',v:3,lv:2,se:1},{n:'밤 식빵',v:3,lv:2,se:2}];
 const breadOn=i=>lv>=BREAD[i].lv&&(BREAD[i].se==null||BREAD[i].se===season());
 const seTag=i=>BREAD[i].se!=null?`${SEI[BREAD[i].se]} ${SEA[BREAD[i].se]} 한정`:'';
@@ -865,9 +867,10 @@ function dayEnd(){if(dd<8||modal.dataset.day==='1')return;modal.dataset.day='1';
   modal.dataset.day='';dayN++;dd=0;stat={perf:0,best:0,earn:0};combo=0;HOUSES.forEach(h=>h.order=null);endEvent();
   setWeather(pickWeather());newOrder();newOrder();pickSit();renderGoal();toast(`${dayN}일째 새벽 · ${WEA[weather]}`);setTimeout(dayCards,600)})}
 let bookTab='ms';
-function bookHtml(t){const tabs=`<div class="tabs">${[['ms','미션'],['nb','이웃'],['bread','도감'],['ach','업적']].map(([k,n])=>`<button data-tab="${k}" class="${k===t?'on':''}">${n}${(k==='ach'&&ACH.some(a=>!ach.includes(a[0])&&a[3]()))||(k==='ms'&&missions().some(m=>!m.c&&msVal(m)>=m.g))?' <i class="nd"></i>':''}</button>`).join('')}</div>`;let body='';
+function bookHtml(t){const tabs=`<div class="tabs">${[['ms','미션'],['nb','이웃'],['bread','빵'],['cr','친구'],['ach','업적']].map(([k,n])=>`<button data-tab="${k}" class="${k===t?'on':''}">${n}${(k==='ach'&&ACH.some(a=>!ach.includes(a[0])&&a[3]()))||(k==='ms'&&missions().some(m=>!m.c&&msVal(m)>=m.g))?' <i class="nd"></i>':''}</button>`).join('')}</div>`;let body='';
  if(t==='ms'){const ms=missions(),all=ms.every(m=>m.c);body=`<p style="font-size:15px;margin:0 0 6px">매일 새로운 미션 3개! 다 끝내면 캡슐권을 드려요.</p>`+ms.map((m,j)=>{const v=Math.min(m.g,msVal(m));return`<div class="ach${m.c?' got':''}"><div><b>${msTxt(m)}</b><small>${v}/${m.g}</small></div>${m.c?'<span>받음</span>':v>=m.g?`<button class="b main" data-ms="${j}">${COIN}15</button>`:`<span>${COIN}15</span>`}</div>`}).join('')+`<p style="font-size:15px;margin:8px 0 0">${all?'오늘 미션 완료! 내일 또 만나요 🌅':'3개 모두 완료 보너스: 캡슐권 1장'}</p>`}
  else if(t==='nb')body=Object.keys(NB).map(i=>{const h=HOUSES[i],hv=hearts[i]||0;return`<div class="nbr"><i style="background:${NB[i].c}"></i><div>${h.who} <span class="hrt">${'♥'.repeat(hv)}${'♡'.repeat(5-hv)}</span><small>${hv?'"'+NB[i].lines[hv-1]+'"':'아직 낯을 가려요. 빵을 배달해 볼까요?'}${hv?`<br>좋아하는 포장: ${WRAP[FAV[i]].n}`:''}${hp[i]?' · 하트 조각 1':''}</small></div></div>`}).join('')+'<p style="font-size:15px;margin:8px 0 0">하트 3개엔 작은 선물, 5개엔 단골 편지가 와요.</p>';
+ else if(t==='cr'){const n=crN(),nx=CRM.find(x=>x[0]>n);body=`<p style="font-size:15px;margin:0 0 6px">골목 친구 ${n}/${CR.length} · 계절·시간·날씨마다 다른 친구가 나와요. 톡 눌러 기록!${nx?`<br>${nx[0]}칸이 되면 캡슐권 ${nx[1].tix}장`:''}</p><div class="bk cr">${CR.map((c,i)=>{const f=crit.f[i];return`<div class="${f?'':'lk'}"><span class="ce">${f?c.e:'?'}</span><b>${f?c.n:'???'}</b><small>${f?`${f}번 만남<br>`:''}${crHint(c)}${!f&&crOk(c)?'<br><span style="color:#e86f5a">지금 골목 어딘가에!</span>':''}</small></div>`}).join('')}</div>`}
  else if(t==='bread')body=`<div class="bk">${BREAD.map((b,i)=>{const m=tot.mk[i],op=lv>=b.lv&&(b.se==null||b.se===season()||m);return`<div class="${op?'':'lk'}">${ico(i)}<b>${op||b.se!=null?b.n:'???'}</b><small>${b.se!=null?seTag(i)+'<br>':''}${op?(m?`${m.n}개 · 최고 ${starTxt(m.best)}`:'아직 안 구웠어요'):b.se!=null?(lv<b.lv?`Lv${b.lv}에 열려요`:'그 계절에 만나요'):`Lv${b.lv}에 열려요`}</small></div>`}).join('')}</div><p style="font-size:15px;margin:8px 0 0">✨ 황금빵 ${tot.gold}개 · ★★★ ${tot.s3}개 · 배달 ${tot.dl}번</p>`;
  else body=ACH.map(a=>{const got=ach.includes(a[0]),ok=a[3]();return`<div class="ach${got?' got':''}"><div><b>${a[1]}</b><small>${a[2]}</small></div>${got?'<span>받음</span>':ok?`<button class="b main" data-ach="${a[0]}">${COIN}${a[4]}</button>`:`<span>${COIN}${a[4]}</span>`}</div>`}).join('');
  return`<h2>나의 수첩</h2>${tabs}${body}`}
@@ -877,16 +880,16 @@ const ACH=[
  ['d1','첫 배달','빵을 처음 배달하기',()=>tot.dl>=1,5],['d50','배달 50번','골목 단골 배달부',()=>tot.dl>=50,30],['d200','골목의 전설','배달 200번',()=>tot.dl>=200,80],
  ['s10','별 셋 장인','★★★ 빵 10개 굽기',()=>tot.s3>=10,20],['c10','콤보 10','쉬지 않고 연속 배달 10번',()=>tot.combo>=10,25],['g1','반짝반짝','✨ 황금빵 처음 굽기',()=>tot.gold>=1,20],
  ['f20','보물찾기','숨은 동전 20개 찾기',()=>tot.found>=20,20],['p50','별사탕 수집가','길에서 별사탕 50개 줍기',()=>(tot.pick||0)>=50,30],['cap10','캡슐 수집가','꾸미기 캡슐 10번 뽑기',()=>tot.cap>=10,20],['h3','단골 친구','이웃 3명과 하트 5개',()=>Object.values(hearts).filter(v=>v>=5).length>=3,40],
- ['all','모든 빵 굽기','기본 빵 8가지를 다 구워 보기',()=>BREAD.slice(0,8).every((_,i)=>tot.mk[i]),50],['lv5','빵집 레벨 5','레벨 5 달성',()=>lv>=5,30],['own15','멋쟁이 반죽','유료·캡슐 꾸미기 15개 모으기',()=>owned.size>=15,40]];
+ ['all','모든 빵 굽기','기본 빵 8가지를 다 구워 보기',()=>BREAD.slice(0,8).every((_,i)=>tot.mk[i]),50],['lv5','빵집 레벨 5','레벨 5 달성',()=>lv>=5,30],['own15','멋쟁이 반죽','유료·캡슐 꾸미기 15개 모으기',()=>owned.size>=15,40],['cr6','골목 친구','친구 도감 6칸 채우기',()=>crN()>=6,25],['crA','골목 박사','친구 도감 모두 채우기',()=>crN()>=CR.length,100]];
 const achN=()=>ACH.filter(a=>!ach.includes(a[0])&&a[3]()).length+missions().filter(m=>!m.c&&msVal(m)>=m.g).length;let achLast=-1;
 function checkAch(){const n=achN(),b=$('#bNb');if(b)b.classList.toggle('dot',n>0);if(achLast>=0&&n>achLast)setTimeout(()=>{toast('🏅 업적 달성! 수첩에서 보상을 받아요');sfx.ding()},1300);achLast=n;return n}
 const need=l=>60+l*40;
 function dm(){if(!daily.m||typeof daily.m!=='object')daily.m={dl:0,combo:0,s3:0,cap:0,bk:{}};if(!daily.m.bk)daily.m.bk={};return daily.m}
 function missions(){if(Array.isArray(daily.ms)&&daily.ms.length===3)return daily.ms;let sd=0;for(const ch of today())sd=(sd*31+ch.charCodeAt(0))%9973;const rnd=()=>(sd=(sd*7919+13)%9973)/9973;
  const ub=BREAD.map((_,i)=>i).filter(breadOn),bb=ub[Math.floor(rnd()*ub.length)];
- const pool=[{k:'dl',g:5},{k:'s3',g:3},{k:'bk',b:bb,g:2},{k:'found',g:2},{k:'pet',g:2},{k:'combo',g:4},{k:'cap',g:1},{k:'pick',g:5}];const out=[];while(out.length<3){const x=pool.splice(Math.floor(rnd()*pool.length),1)[0];out.push({...x,c:false})}daily.ms=out;return out}
+ const pool=[{k:'dl',g:5},{k:'s3',g:3},{k:'bk',b:bb,g:2},{k:'found',g:2},{k:'pet',g:2},{k:'combo',g:4},{k:'cap',g:1},{k:'pick',g:5},{k:'cr',g:2}];const out=[];while(out.length<3){const x=pool.splice(Math.floor(rnd()*pool.length),1)[0];out.push({...x,c:false})}daily.ms=out;return out}
 function msVal(m){const d=dm();return m.k==='found'?daily.found||0:m.k==='pet'?(daily.pet||[]).length:m.k==='bk'?d.bk[m.b]||0:d[m.k]||0}
-function msTxt(m){return{dl:`빵 ${m.g}번 배달하기`,s3:`★★★ 빵 ${m.g}개 굽기`,bk:`${(BREAD[m.b]||BREAD[0]).n} ${m.g}개 굽기`,found:`골목에서 숨은 동전 ${m.g}개 찾기`,pet:`이웃 ${m.g}명 쓰다듬기`,combo:`콤보 ${m.g} 만들기`,cap:'꾸미기 캡슐 1번 뽑기',pick:`길에서 별사탕 ${m.g}개 줍기`}[m.k]}
+function msTxt(m){return{dl:`빵 ${m.g}번 배달하기`,s3:`★★★ 빵 ${m.g}개 굽기`,bk:`${(BREAD[m.b]||BREAD[0]).n} ${m.g}개 굽기`,found:`골목에서 숨은 동전 ${m.g}개 찾기`,pet:`이웃 ${m.g}명 쓰다듬기`,combo:`콤보 ${m.g} 만들기`,cap:'꾸미기 캡슐 1번 뽑기',pick:`길에서 별사탕 ${m.g}개 줍기`,cr:`골목 친구 ${m.g}번 만나기`}[m.k]}
 const LVR={10:'캡슐권 2장 더!',12:'캡슐권 2장 더!',15:'캡슐권 3장 더!',20:'전설의 빵집! 캡슐권 5장',2:'새 빵 「멜론빵」 레시피',3:'장터에 가게 꾸미기가 열려요',4:'새 빵 「도넛」 레시피',5:'미식가 손님이 찾아와요',6:'새 빵 「바게트」 레시피',7:'황금빵이 더 자주 나와요',8:'새 빵 「딸기 케이크」 레시피'};
 function renderLv(){$('#lvn').textContent='Lv'+lv;$('#lvb').style.width=Math.min(100,xp/need(lv)*100)+'%'}
 function addXP(n){xp+=n;while(xp>=need(lv)){xp-=need(lv);lv++;levelUp(lv)}renderLv();save()}
@@ -1070,8 +1073,8 @@ R.domElement.addEventListener('pointermove',e=>{if(!open&&downAt&&e.buttons){dra
 R.domElement.addEventListener('pointerup',e=>{if(!downAt)return;const moved=Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1]);downAt=null;if(!open||moved>10)return;
  const r=R.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
  if(catMode===1&&ray.ray.distanceToPoint(cat.position)<1){shooCat();return}
- const hit=ray.intersectObjects(interact,false).find(x=>{const a=x.object.userData.act;if(a.nb)return HOUSES[a.i].nbK>.4;if(a.t==='prop'){const p=PROPS[a.k];return p.g.visible&&!(p.kind==='pot'&&x.object.parent===p.bl&&!p.bl.visible)}return true});
- if(hit){const a=hit.object.userData.act;if(a.t==='cat'&&catMode===1){shooCat();return}if(a.t==='prop'){poke(a.k);return}if(a.t==='door')goTo(HOUSES[a.i].pt,a);else if(a.t==='bake')goTo(bakeDoor.pt,a);else goTo(new THREE.Vector3(-6,0,3.4),a);sfx.tok();return}
+ const hit=ray.intersectObjects(interact,false).find(x=>{const a=x.object.userData.act;if(a.nb)return HOUSES[a.i].nbK>.4;if(a.t==='cr')return!a.o.leave;if(a.t==='prop'){const p=PROPS[a.k];return p.g.visible&&!(p.kind==='pot'&&x.object.parent===p.bl&&!p.bl.visible)}return true});
+ if(hit){const a=hit.object.userData.act;if(a.t==='cr'){crTap(a.o);return}if(a.t==='cat'&&catMode===1){shooCat();return}if(a.t==='prop'){poke(a.k);return}if(a.t==='door')goTo(HOUSES[a.i].pt,a);else if(a.t==='bake')goTo(bakeDoor.pt,a);else goTo(new THREE.Vector3(-6,0,3.4),a);sfx.tok();return}
  const g=ray.intersectObject(ground,false)[0];if(g){goTo(g.point.clone(),null);marker(g.point)}});
 function goTo(p,a){closeOven();P.target=new THREE.Vector3(Math.max(-22,Math.min(22,p.x)),0,Math.max(-2.6,Math.min(3.5,p.z)));P.pending=a}
 const mk=add(scene,new THREE.TorusGeometry(.25,.04,6,24),'#fff8ea',0,.03,0,null,[-Math.PI/2,0,0]);mk.visible=false;mk.castShadow=false;let mkT=0;
@@ -1107,6 +1110,90 @@ function pickTick(dt){pickT-=dt;if(pickT<=0){pickT=S_('candy')?1.2+Math.random()
  for(let k=PICKS.length-1;k>=0;k--){const o=PICKS[k];o.t+=dt;const m=o.m;m.rotation.y=Math.sin(o.t*2)*.6;m.rotation.z=Math.sin(o.t*1.3)*.2;m.position.y=.6+Math.sin(o.t*3)*.1;const fade=Math.max(0,Math.min(1,o.t*3,(o.life-o.t)/2));m.material.opacity=fade;o.rg.material.opacity=fade*(.35+Math.sin(o.t*4)*.15);o.rg.scale.setScalar(1+Math.sin(o.t*4)*.12);
   if(Math.hypot(m.position.x-P.pos.x,m.position.z-P.pos.z)<.75&&P.y<.9){const c=o.gold?5:1;coins+=c;stat.earn+=c;syncCoins();sfx.coin();fxAt(m.position.clone().setY(1.2),o.gold?'✦':'+'+c,o.gold?5:2,o.gold?'#ffb43a':'#f2c94c');if(o.gold)toast('황금 별사탕! 동전 +5');dm().pick=(dm().pick||0)+1;storyEv('pick');tot.pick=(tot.pick||0)+1;addXP(2);checkAch();o.life=0}
   if(o.t>=o.life){pickG.remove(m);pickG.remove(o.rg);m.material.dispose();o.rg.material.dispose();PICKS.splice(k,1)}}}
+/* ---------- 골목 친구 도감 ---------- */
+// tm: 0 새벽 1 낮 2 저녁 3 밤 · se: 계절 · w: 날씨 · k: 모양
+const CR=[
+ {n:'이슬 나비',e:'🦋',d:'새벽 이슬이 마르기 전에만 날아다녀요.',k:'fly',c:['#a8d8f0','#ffffff'],tm:[0],se:[0,1,2]},
+ {n:'노랑 꽃나비',e:'🦋',d:'꽃 화분 근처를 맴도는 수다쟁이 나비.',k:'fly',c:['#f6d04a','#e89a2a'],tm:[1],se:[0,1]},
+ {n:'벚꽃 나비',e:'🌸',d:'벚꽃잎인 줄 알았는데 나비였어요!',k:'fly',c:['#f7b6cb','#ffffff'],tm:[1,2],se:[0],r:1},
+ {n:'우산 달팽이',e:'🐌',d:'비 오는 날, 작은 우산을 쓰고 산책해요.',k:'snail',c:['#c98a4a','#e86f5a','#d9c8a8'],tm:[0,1,2,3],se:[0,1,2],w:[1]},
+ {n:'골목 참새',e:'🐦',d:'빵 부스러기를 제일 먼저 찾아내요.',k:'bird',c:['#a8764a','#f0e0c8','#3b2c4a'],tm:[0,1,2],se:[0,1,2,3]},
+ {n:'멋쟁이 까치',e:'🐦',d:'반가운 소식을 물고 온대요.',k:'bird',c:['#2b2b3a','#ffffff','#2b2b3a'],tm:[1],se:[0,1,2,3]},
+ {n:'고등어 길냥이',e:'🐈',d:'저녁이면 담벼락 따라 산책을 나와요.',k:'cat',c:['#8a8f9c','#5a5e6a'],tm:[2,3],se:[0,1,2,3]},
+ {n:'삼색 길냥이',e:'🐈',d:'햇볕 좋은 낮에 꾸벅꾸벅 졸아요.',k:'cat',c:['#fff6ea','#e8a050'],tm:[1],se:[0,1,2,3]},
+ {n:'꼬리별 고양이',e:'🐈‍⬛',d:'아주 이른 새벽에만 보이는 까만 고양이. 소원을 들어준대요.',k:'cat',c:['#2b2838','#f2c94c'],tm:[0],se:[0,1,2,3],r:1},
+ {n:'초록 매미',e:'🦗',d:'맴맴! 여름 낮의 골목 가수.',k:'bug',c:['#6a9a4a','#2b2b2b'],tm:[1],se:[1]},
+ {n:'별빛 반딧불',e:'✨',d:'여름밤, 꽁무니에 작은 별을 달고 날아요.',k:'glow',c:['#e8ff8a','#4a4a3a'],tm:[3,2],se:[1]},
+ {n:'고추잠자리',e:'🪰',d:'노을 진 가을 하늘과 색이 똑같아요.',k:'fly',c:['#fbe8e0','#e0502e'],tm:[1,2],se:[1,2],dr:1},
+ {n:'도토리 다람쥐',e:'🐿️',d:'볼 가득 도토리를 넣고 바쁘게 뛰어다녀요.',k:'sq',c:['#b0703a','#f0d8b0'],tm:[0,1],se:[2]},
+ {n:'낙엽 무당벌레',e:'🐞',d:'낙엽 위에 앉으면 감쪽같이 숨어요.',k:'bug',c:['#d8283a','#2b2b2b'],tm:[1,2],se:[2,0]},
+ {n:'털뭉치 뱁새',e:'🐦',d:'추우면 동그랗게 부풀어요. 거의 공이에요.',k:'bird',c:['#c8a890','#fff6ea','#3b2c4a'],tm:[0,1,2],se:[3],round:1},
+ {n:'눈토끼',e:'🐇',d:'눈 오는 날에만 깡충깡충 나타나요.',k:'bunny',c:['#ffffff','#f6b8cc'],tm:[0,1,2,3],se:[3],w:[2]},
+ {n:'겨울 부엉이',e:'🦉',d:'긴 겨울밤, 골목을 조용히 지켜 줘요.',k:'owl',c:['#8a6a4a','#e8d4b0'],tm:[3],se:[3]},
+ {n:'달빛 나방',e:'🦋',d:'가로등 불빛을 좋아하는 하얀 나방.',k:'fly',c:['#eef0f8','#c8c4e8'],tm:[3],se:[0,1,2]}];
+const CRT=['새벽','낮','저녁','밤'];
+const tZone=()=>{const h=RT.h;return h>=5&&h<7?0:h>=7&&h<17?1:h>=17&&h<20?2:3};
+const crOk=c=>c.se.includes(season())&&c.tm.includes(tZone())&&(!c.w||c.w.includes(weather));
+const crN=()=>Object.keys(crit.f).filter(k=>crit.f[k]>0).length;
+const crHint=c=>`${c.se.length===4?'사계절':c.se.map(x=>SEI[x]+SEA[x]).join('·')} · ${c.tm.length===4?'언제나':c.tm.map(x=>CRT[x]).join('·')}${c.w?' · '+c.w.map(x=>WEA[x]).join('·')+' 오는 날':''}`;
+const CRM=[[4,{tix:1}],[8,{tix:1,c:30}],[12,{tix:2}],[18,{tix:3,c:100}]];
+const critG=new THREE.Group();scene.add(critG);const CRS=[];let crT=6;
+const hitGeo=new THREE.SphereGeometry(.62,8,6),hitMat=new THREE.MeshBasicMaterial({visible:false});
+function crMesh(c){const g=new THREE.Group(),b=new THREE.Group();g.add(b);const C=c.c,K=c.k;let wings=null;
+ const eyes=(x,y,z,s=.03)=>{for(const k of [-1,1])add(b,Sph(s,6,4),'#2b1d16',x,y,z+k*.07)};
+ if(K==='fly'||K==='glow'){const body=add(b,Cyl(c.dr?.04:.03,c.dr?.04:.035,c.dr?.6:.3,6),K==='glow'?C[1]:c.dr?C[1]:'#3b2c4a',0,0,0,null,[0,0,Math.PI/2]);
+  if(K==='glow')add(b,Sph(.07,8,6),glow(C[0],2.2),-.12,0,0);
+  wings=[-1,1].map(k=>{const w=new THREE.Group();w.position.z=k*.02;b.add(w);const sz=c.dr?.22:K==='glow'?.12:.2;
+   add(w,Sph(sz,10,6),C[0],c.dr?.04:.06,.01,k*sz*.95,[c.dr?.3:1.05,.05,c.dr?1.6:1]);if(!c.dr&&K!=='glow'){add(w,Sph(sz*.62,10,6),C[1],-.12,0,k*sz*.75,[1,.06,.9]);add(w,Sph(sz*.25,8,4),'#3b2c4a',.1,.02,k*sz*1.3,[1,.07,1])}else if(c.dr)add(w,Sph(sz,10,6),C[0],-.1,.01,k*sz*.95,[.3,.05,1.4]);return w});
+  if(K!=='glow')for(const k of [-1,1])add(b,Cyl(.006,.006,.16,3),'#3b2c4a',.17,.07,k*.03,null,[0,0,-.6])}
+ else if(K==='bird'||K==='owl'){const big=K==='owl'?1.5:c.round?1.1:1;b.scale.setScalar(big);
+  add(b,Sph(.17,12,8),C[0],0,.2,0,c.round?[1.1,1.05,1]:[1.3,1,1]);add(b,Sph(.12,10,8),C[1],.05,.15,0,[1.1,.9,1.05]);
+  add(b,Sph(.11,10,8),K==='owl'?C[0]:C[2]==='#3b2c4a'?C[0]:C[2],.16,.33,0);if(K==='owl'){add(b,Sph(.075,8,6),C[1],.25,.34,0,[.4,1,1.6]);for(const k of [-1,1]){add(b,Sph(.035,6,4),'#f2c94c',.26,.35,k*.05);add(b,new THREE.ConeGeometry(.03,.08,4),C[0],.15,.45,k*.06)}}
+  else eyes(.24,.36,0,.018);add(b,new THREE.ConeGeometry(.025,.08,4),'#f0a03a',.29,.31,0,null,[0,0,-Math.PI/2]);
+  add(b,Box(.16,.04,.1),C[0],-.24,.25,0,null,[0,0,.4]);for(const k of [-1,1])add(b,Cyl(.008,.008,.1,3),'#f0a03a',0,.05,k*.05)}
+ else if(K==='cat'||K==='sq'){const sq=K==='sq',sc=sq?.7:1;b.scale.setScalar(sc);
+  add(b,Sph(.2,12,8),C[0],0,.22,0,[1.5,.85,.85]);add(b,Sph(.16,12,8),C[0],.3,.36,0);
+  if(!sq){add(b,Sph(.1,8,6),C[1],-.05,.3,.1,[1.4,.8,.6]);add(b,Sph(.07,8,6),C[1],.33,.44,.06)}
+  for(const k of [-1,1])add(b,new THREE.ConeGeometry(.05,.1,4),C[sq?0:0],.3,.52,k*.08);eyes(.43,.38,0,.022);add(b,Sph(.025,6,4),'#e8828a',.46,.34,0);
+  if(sq){add(b,Sph(.17,10,8),C[0],-.3,.42,0,[.7,1.4,.8]);add(b,Sph(.08,8,6),C[1],.2,.25,0,[1,1,1.3]);add(b,Sph(.04,6,4),'#8a5530',.42,.25,.06)}
+  else{const t=add(b,Cyl(.03,.04,.42,6),C[0],-.36,.38,0,null,[0,0,.7]);b.userData.tail=t}
+  for(const x of [-.18,.18])for(const k of [-1,1])add(b,Cyl(.035,.035,.14,5),C[0],x,.07,k*.08)}
+ else if(K==='snail'){add(b,Sph(.11,10,6),C[2],.05,.06,0,[2.2,.6,.9]);add(b,Sph(.15,12,8),C[0],-.02,.2,0);add(b,new THREE.TorusGeometry(.08,.025,6,12),'#8a5530',-.02,.2,.13);
+  for(const k of [-1,1]){add(b,Cyl(.01,.01,.14,3),C[2],.26,.16,k*.03,null,[0,0,-.4]);add(b,Sph(.02,6,4),'#2b1d16',.29,.23,k*.03)}
+  add(b,Cyl(.008,.008,.42,3),'#5a4a3a',.08,.48,0);add(b,new THREE.ConeGeometry(.22,.12,8),C[1],.08,.7,0)}
+ else if(K==='bug'){add(b,Sph(.11,12,8,0,6.29,0,1.6),C[0],0,0,0,[1.3,.9,1.1]);add(b,Sph(.06,8,6),C[1],.13,.04,0);add(b,Box(.26,.005,.005),C[1],0,.1,0);if(C[0]==='#d8283a')for(const [x,z] of [[-.05,.06],[.05,-.06],[-.05,-.06],[.05,.06]])add(b,Sph(.022,6,4),C[1],x,.085,z);else for(const k of [-1,1])add(b,Sph(.1,8,4),'#dfeee8',-.04,.1,k*.05,[1.4,.05,.6])}
+ else if(K==='bunny'){add(b,Sph(.18,12,8),C[0],0,.18,0,[1.2,1,1]);add(b,Sph(.13,12,8),C[0],.17,.32,0);for(const k of [-1,1]){add(b,Sph(.05,8,6),C[0],.14,.52,k*.05,[.6,2.2,.6]);add(b,Sph(.03,6,4),C[1],.15,.52,k*.07,[.4,1.6,.2])}eyes(.27,.35,0,.02);add(b,Sph(.06,8,6),C[0],-.22,.2,0)}
+ b.scale.multiplyScalar(K==='fly'?1.6:K==='glow'?1.4:1.25);b.traverse(m=>{if(m.isMesh)m.castShadow=true});
+ const hb=new THREE.Mesh(hitGeo,hitMat);hb.position.y=K==='fly'||K==='glow'?0:.3;g.add(hb);return{g,b,wings,hb}}
+function crSpawn(){const ok=CR.map((c,i)=>i).filter(i=>crOk(CR[i])&&!CRS.some(o=>o.i===i));if(!ok.length)return;
+ const wt=ok.map(i=>(CR[i].r?.35:1)*(crit.f[i]?1:2.2));let r=Math.random()*wt.reduce((a,b)=>a+b,0),i=ok[0];for(let k=0;k<ok.length;k++){if((r-=wt[k])<0){i=ok[k];break}}
+ const c=CR[i],air=c.k==='fly'||c.k==='glow';let x,z,n=0;const hw=Math.max(2,(cam.right-cam.left)/cam.zoom/2-1.2);
+ do{x=Math.max(-21,Math.min(21,cL.x+(Math.random()*2-1)*hw));z=-2.3+Math.random()*(air?5:5.6);n++}while(n<10&&Math.hypot(x-P.pos.x,z-P.pos.z)<2.5);
+ const o={i,...crMesh(c),t:0,life:32,x,z,y:air?1.1+Math.random()*.8:0,tx:x,tz:z,wait:0,leave:0,sp:c.k==='snail'?.25:c.k==='bug'?.4:1.1,air};
+ o.g.position.set(x,o.y,z);o.g.scale.setScalar(.01);o.hb.userData.act={t:'cr',o};interact.push(o.hb);critG.add(o.g);CRS.push(o);
+ if(!crit.hint&&!crit.f[i]){crit.hint=1;save();setTimeout(()=>toast('골목 친구가 나타났어요! 톡 눌러 도감에 기록해요'),300)}}
+function crDrop(o){critG.remove(o.g);const k=interact.indexOf(o.hb);if(k>=0)interact.splice(k,1);CRS.splice(CRS.indexOf(o),1)}
+function crTick(dt){crT-=dt;if(crT<=0){crT=12+Math.random()*10;if(CRS.length<2)crSpawn()}
+ for(const o of [...CRS]){o.t+=dt;const c=CR[o.i],g=o.g;
+  if(!o.leave&&(o.t>o.life||!crOk(c)&&o.t>4||Math.hypot(g.position.x-P.pos.x,g.position.z-P.pos.z)<1.05&&o.t>1.2))o.leave=.001;
+  let k=Math.min(1,o.t*2.5);if(o.leave){o.leave+=dt;k=Math.max(0,1-o.leave/1.1);if(o.leave>1.1){crDrop(o);continue}}
+  g.scale.setScalar(Math.max(.01,k));
+  if(o.wings){const f=Math.sin(o.t*(c.dr?40:16));o.wings.forEach((w,j)=>w.rotation.x=(j?1:-1)*(.2+f*.7))}
+  if(o.leave){if(o.air)g.position.y+=dt*2.5;g.position.x+=dt*(o.air?2:3)*(g.rotation.y>1.5?-1:1);continue}
+  o.wait-=dt;const dx=o.tx-g.position.x,dz=o.tz-g.position.z,d=Math.hypot(dx,dz);
+  if(d<.1){if(o.wait<=0){o.wait=o.air?.2:1+Math.random()*2.5;const R2=o.air?2.2:1.6;o.tx=Math.max(-21,Math.min(21,o.x+(Math.random()*2-1)*R2));o.tz=Math.max(-2.4,Math.min(3.4,o.z+(Math.random()*2-1)*R2*.6))}}
+  else if(o.wait<=0||o.air){const v=Math.min(d,o.sp*dt*(o.air?1.3:1));g.position.x+=dx/d*v;g.position.z+=dz/d*v;if(Math.abs(dx)>.05)g.rotation.y=dx<0?Math.PI:0;
+   if(c.k==='bird'||c.k==='bunny')o.b.position.y=Math.abs(Math.sin(o.t*(c.k==='bunny'?7:11)))*(c.k==='bunny'?.25:.1)}
+  if(o.air)g.position.y=o.y+Math.sin(o.t*2.2)*.2;
+  if(o.b.userData.tail)o.b.userData.tail.rotation.z=.7+Math.sin(o.t*3)*.3;
+  if(c.k==='owl')o.b.rotation.y=Math.sin(o.t*.8)*.5}}
+function crTap(o){if(o.leave)return;const i=o.i,c=CR[i],first=!crit.f[i];crit.f[i]=(crit.f[i]||0)+1;o.leave=.001;
+ fxAt(o.g.position.clone().setY(o.g.position.y+.8),first?'✦':'♥',first?6:3,first?'#f2c94c':'#e86f5a');vib(20);
+ if(first){coins+=10;syncCoins();addXP(10);sfx.yay();const n=crN(),m=CRM.find(x=>x[0]===n);let rw='동전 10 · 경험치 10';
+  if(m){if(m[1].tix)tix+=m[1].tix;if(m[1].c){coins+=m[1].c;syncCoins()}rw+=`<br><b>도감 ${n}칸 달성!</b> ${m[1].tix?`캡슐권 ${m[1].tix}장`:''}${m[1].c?` · 동전 ${m[1].c}`:''}`}
+  showCard(`<div class="capball sitb">${c.e}</div><h2 class="cap">새 골목 친구! ${c.n}</h2><p style="text-align:center">${c.d}</p><p style="text-align:center;font-size:15px;color:#8a7a8f">${crHint(c)}에 만날 수 있어요 · 도감 ${n}/${CR.length}</p><p style="text-align:center">선물: ${rw}</p>`,'도감에 기록!')}
+ else{coins+=2;syncCoins();sfx.coin();addXP(2);toast(`${c.e} ${c.n}${c.k==='cat'?'가 꼬리를 흔들어요':'와 인사했어요'} · 동전 +2`)}
+ dm().cr=(dm().cr||0)+1;tot.cr=(tot.cr||0)+1;save();checkAch()}
 const OCC=[];let occN=-1;const _b=new THREE.Box3(),_v=new THREE.Vector3();
 function occScan(){occN=scene.children.length;scene.children.forEach(o=>{if(o.userData.occ||o===me.root||!(o.isGroup||o.isMesh)||o.isPoints)return;o.userData.occ=1;_b.setFromObject(o);if(_b.isEmpty())return;const sz=_b.getSize(_v);if(_b.max.z<2.8||sz.x>4||sz.y<.5)return;
  const mats=[];o.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material)){m.material=m.material.clone();mats.push(m.material)}});if(mats.length)OCC.push({o,box:_b.clone(),mats,k:1,tk:1})})}
@@ -1160,6 +1247,7 @@ if(wpts.visible){const sp=[0,13,1.3,1,1.1][weather];for(let i=0;i<WN;i++){wpa[i*
  // 가림 처리
  if(open&&(occT+=dt)>.1){occT=0;occTick()}
  if(open)pickTick(dt);
+ if(open&&featOn('book'))crTick(dt);
  OCC.forEach(o=>{if(Math.abs(o.k-o.tk)<.01)return;o.k+=(o.tk-o.k)*Math.min(1,dt*10);o.mats.forEach(m=>{m.opacity=o.k;m.transparent=o.k<.99;m.depthWrite=o.k>.9})});
  // 카메라
  const tx=open?P.pos.x:P.pos.x,narrow=stage.clientWidth<stage.clientHeight;
