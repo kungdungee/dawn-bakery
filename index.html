@@ -251,6 +251,9 @@ h4.pk{margin:10px 0 6px;font-weight:400;font-size:18px}.pick em.ms{font-style:no
 .bowl{margin:8px auto;width:200px;height:64px;border:2px solid var(--ink);border-radius:0 0 100px 100px;background:#f6e7cf;display:flex;align-items:center;justify-content:center;gap:6px;font-size:30px}.bowl b{font-weight:400;font-size:20px;color:#8a7a8f}.bowl small{font-size:15px;color:#8a7a8f}.bowl.mix{animation:mixb .15s ease-in-out infinite alternate}@keyframes mixb{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 .lres{display:flex;gap:8px;align-items:center;border:2px dashed #b89a7a;border-radius:12px;padding:6px 8px;margin-bottom:8px;background:#fff}.lres.ok{border:2px solid #7fc76a;background:#eaf7e4}.lres b{font-weight:400;font-size:17px;display:block}.lres small{font-size:13px;color:var(--plum)}.lres .li{flex:none;width:56px;font-size:36px;text-align:center}.lres .li svg{width:56px;height:46px}
 .lh{margin-top:8px;font-size:13px;color:var(--plum)}.lh b{font-weight:400;font-size:15px;color:var(--ink)}.lh p{margin:2px 0}#labGo svg{width:20px;height:20px;vertical-align:-4px}#ovLab{min-height:32px;font-size:15px;padding:0 10px;margin-left:6px;vertical-align:middle}
+#emo .el{display:none;flex-direction:column;gap:6px}#emo.on .el{display:flex}#emoT{font-size:22px!important}#emo.on #emoT{background:#f2c94c}
+.news{border-top:2px dashed #e0cdb5;padding:6px 0 2px}.news:first-of-type{border-top:0}.news p{margin:2px 0 4px;font-size:15px}.nh{font-size:17px}.nh span{font-size:14px;color:var(--plum);margin-left:4px}.nico{float:right;width:52px;margin-left:6px}.nico svg{width:52px;height:44px}
+.attm{display:flex;gap:4px;margin:4px 0}.attm i{flex:1;font-style:normal;text-align:center;font-size:13px;border:2px solid #e0cdb5;border-radius:8px;padding:2px 0;color:#b8a8b8}.attm i.got{background:#f6e7cf;color:var(--ink)}.attm i.now{background:#f2c94c;border-color:var(--ink);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -273,7 +276,7 @@ h4.pk{margin:10px 0 6px;font-weight:400;font-size:18px}.pick em.ms{font-style:no
    <div id="ovs"></div>
    <div id="tray"><div class="slot"></div><div class="slot"></div><div class="slot"></div></div>
    <div id="menu"><button id="bShop">장터</button><button id="bNb">수첩</button><button id="bRecipe">꾸미기</button></div>
-   <div id="emo"><button data-e="wave" aria-label="손 흔들기">안녕</button><button data-e="jump" aria-label="폴짝 뛰기">폴짝</button><button data-e="dance" aria-label="춤추기">춤</button></div>
+   <div id="emo"><div class="el"><button data-e="wave" aria-label="손 흔들기">안녕</button><button data-e="jump" aria-label="폴짝 뛰기">폴짝</button><button data-e="dance" aria-label="춤추기">춤</button></div><button id="emoT" aria-label="감정 표현" aria-expanded="false">😊</button></div>
    <div id="oven" class="paper"></div>
    <div id="shop" class="paper"></div>
    <div id="modal" class="ovl"><div class="paper" id="mcard"></div></div>
@@ -283,7 +286,7 @@ h4.pk{margin:10px 0 6px;font-weight:400;font-size:18px}.pick em.ms{font-style:no
     <p><b>② 배달하기</b> 구운 빵은 머리 위 쟁반에 올라가요. 버튼이 "OO에게 배달"로 바뀌면 누르세요. 노란 화살표 집으로 알아서 걸어가요.</p>
     <p><b>③ 동전 모으기</b> 별이 많을수록, 빨리(따끈하게) 배달할수록, 연속으로 배달할수록(콤보) 동전이 늘어요. 주문 시간이 다 되면 손님이 돌아가요.</p>
     <p><b>④ 이웃과 친해지기</b> 배달하면 이웃이 문밖에 나와요. 하트가 쌓이면 편지와 선물이 와요. 8번 배달하면 하루 장사가 끝나요.</p>
-    <p>비 오는 날엔 배달 수당, 눈 오는 날엔 넉넉한 시간, 벚꽃 날엔 하트가 더! 가끔 길고양이가 빵을 노리니 톡 눌러 달래 주세요.</p>
+    <p>비 오는 날엔 배달 수당, 눈 오는 날엔 넉넉한 시간, 벚꽃 날엔 하트가 더! 가끔 길고양이가 놀러 오니 톡 쓰다듬어 주세요(동전 +2).</p>
     <p><b>⑤ 골목 놀이</b> 이웃·화분·가로등·나무통·빨래·참새를 톡 눌러 보세요. 숨은 동전이 있을지도! 오른쪽 아래 <b>안녕·폴짝·춤</b>으로 인사하면 이웃이 반응해요. 이웃을 하루 한 번 쓰다듬으면 하트 조각(2개 = ♥1).</p>
     <p><b>⑥ 요청과 포장</b> 손님이 "따끈하게", "별 셋", "리본 상자에" 같은 요청을 하면 맞춰 주세요. 보너스! 빵을 다 구우면 포장을 골라요. 이웃마다 좋아하는 포장이 있어요(이웃 수첩).</p>
     <p><b>⑦ 성장</b> 배달하면 경험치가 쌓여 <b>빵집 레벨</b>이 올라요. 레벨마다 새 빵·가게 꾸미기·미식가 손님이 열려요. 장터의 <b>꾸미기 캡슐</b>로 꽃관·산타 모자 같은 꾸미기를 모으고, <b>수첩</b>에서 빵 도감과 업적 보상을 챙겨요. ★★★ 노릇노릇한 빵은 가끔 <b>✨황금빵</b>이 돼요(동전 2배)!</p>
@@ -720,7 +723,9 @@ const SIT={oven:['🔥','화덕의 날','화덕 불이 활활! 빵이 빨리 구
 const S_=k=>sit.k===k&&sit.d===dayN;
 const ATT=[{c:10},{c:15},{tix:1},{c:25},{c:30},{tix:1},{item:'hat:14'}];
 const attTxt=r=>r.item?(owned.has(r.item)?'캡슐권 2장':'별 머리핀'):r.tix?`캡슐권 ${r.tix}장`:`동전 ${r.c}`;
-function attCheck(){if(att.d===today())return;att.n=att.d===yday()?att.n%7+1:1;att.d=today();save();const n=att.n,r=ATT[n-1];
+function attCheck(col){if(att.d===today())return;att.n=att.d===yday()?att.n%7+1:1;att.d=today();save();const n=att.n,r=ATT[n-1];
+ const give=()=>{if(r.item){if(owned.has(r.item))tix+=2;else{owned.add(r.item);setTimeout(()=>toast('별 머리핀을 받았어요! 꾸미기에서 써 봐요'),300)}}else if(r.tix)tix+=r.tix;else{coins+=r.c;syncCoins()}sfx.yay();toast(`출석 ${n}일째 선물: ${attTxt(r)}`);save();checkAch()};
+ if(col){col.push({k:'att',cb:give,mini:`<div class="nh">📅 출석 ${n}일째 <span>선물: ${attTxt(r)}</span></div><div class="attm">${ATT.map((x,k)=>`<i class="${k+1<n?'got':k+1===n?'now':''}">${k===6?'🎁':k+1}</i>`).join('')}</div>`});return}
  showCard(`<h2>출석 달력</h2><p style="font-size:15px;margin:0 0 8px">매일 들르면 선물이 커져요. 하루라도 빠지면 1일부터 다시!</p><div class="att">${ATT.map((x,k)=>`<div class="${k+1<n?'got':k+1===n?'now':''}"><b>${k+1}일</b><span>${k===6?'🎁':x.tix?'🎫':'🪙'}</span><small>${attTxt(x)}</small></div>`).join('')}</div>`,'선물 받기',()=>{
   if(r.item){if(owned.has(r.item))tix+=2;else{owned.add(r.item);setTimeout(()=>toast('별 머리핀을 받았어요! 꾸미기에서 써 봐요'),300)}}else if(r.tix)tix+=r.tix;else{coins+=r.c;syncCoins()}sfx.yay();toast(`출석 ${n}일째 선물: ${attTxt(r)}`);save();checkAch()})}
 const STORY=[
@@ -733,12 +738,15 @@ const STORY=[
  {i:0,t:'골목 봄 축제!',in:['드디어 축제 날이야! 골목이 깃발로 가득하지?','오늘은 골목 사람들 모두에게 축제 빵을 나눠 주렴.'],goal:'이웃 4명에게 배달하기',g:4,set:true,ev:(k,d)=>k==='dl'?d.i:null,out:'',rw:{c:80,tix:2,item:'back:6'}}];
 let helpWait=false;const SEAMSG=['골목에 봄이 왔어요! 벚꽃이 날리고 화분마다 꽃이 피었어요. 한정 빵 「벚꽃 찹쌀빵」을 구워 봐요.','골목에 여름이 왔어요! 해바라기가 쑥쑥, 밤엔 반딧불이 반짝여요. 한정 빵 「빙수 크림빵」이 생겼어요.','골목에 가을이 왔어요! 낙엽이 쌓이고 호박이 놓였어요. 한정 빵 「밤 식빵」을 구워 봐요.','골목에 겨울이 왔어요! 눈사람이 생기고 눈 오는 날이 많아요. 한정 빵 「붕어빵」이 생겼어요.'];
 let seaSeen='';try{seaSeen=localStorage.getItem('dawnbake-sea')||''}catch(e){}
-function seaCard(){const S=season(),k=new Date().getFullYear()+'-'+S;if(seaSeen===k)return;seaSeen=k;try{localStorage.setItem('dawnbake-sea',k)}catch(e){}const b=[9,10,11,8][S];
+function seaCard(col){const S=season(),k=new Date().getFullYear()+'-'+S;if(seaSeen===k)return;seaSeen=k;try{localStorage.setItem('dawnbake-sea',k)}catch(e){}const b=[9,10,11,8][S];
+ if(col){col.push({k:'sea',mini:`<div class="nh">${SEI[S]} ${SEA[S]}의 골목</div><p><span class="nico">${ico(b)}</span>${SEAMSG[S]}</p>`});return}
  showCard(`<div class="capball sitb">${SEI[S]}</div><h2 class="cap">${SEA[S]}의 골목</h2><p style="text-align:center">${SEAMSG[S]}</p><div style="text-align:center"><span style="display:inline-block;width:72px">${ico(b)}</span></div><p style="font-size:14px;color:#8a7a8f;text-align:center">골목 시간은 실제 시간을 따라가요. 밤엔 별, 저녁엔 노을!${lv<2?'<br>계절 빵은 빵집 레벨 2부터 구울 수 있어요.':''}</p>`,'좋아요')}
-function dayCards(){if($('#help').classList.contains('show')){helpWait=true;return}seaCard();attCheck();sitCard();storyCheck()}
+function dayCards(){if($('#help').classList.contains('show')){helpWait=true;return}const col=[];seaCard(col);attCheck(col);sitCard(col);storyCheck(col);if(!col.length)return;
+ const att=col.find(x=>x.k==='att');showCard(`<h2 class="cap">☀️ ${dayN}일째 골목 소식</h2>`+col.map(x=>`<div class="news">${x.mini}</div>`).join(''),att?'선물 받고 시작!':'좋아요, 시작!',()=>col.forEach(x=>x.cb&&x.cb()))}
 const nbC=i=>(NB[i]&&NB[i].c)||'#e9b46e',NBE={0:'🌷',1:'✉️',2:'🎨',4:'🕰️',5:'📚',6:'🐈'};
 function storyLine(){if(story.ch>=STORY.length)return story.ch===7?'🎉 골목 봄 축제 완료! 다음 이야기는 곧…':'';const C=STORY[story.ch];if(story.st!==1)return`📖 다음 이야기: ${dayN>story.last||story.ch===0?'곧 시작':'내일 계속'}`;return`📖 ${C.t}: ${C.goal} (${Math.min(story.n,C.g)}/${C.g})`}
-function storyCheck(){if(story.ch>=STORY.length||story.st===1)return;if(story.ch>0&&dayN<=story.last)return;const C=STORY[story.ch],h=HOUSES[C.i];story.st=1;story.n=0;story.set=[];save();if(story.ch===6)buildFestival();
+function storyCheck(col){if(story.ch>=STORY.length||story.st===1)return;if(story.ch>0&&dayN<=story.last)return;const C=STORY[story.ch],h=HOUSES[C.i];story.st=1;story.n=0;story.set=[];save();if(story.ch===6)buildFestival();
+ if(col){col.push({k:'story',cb:()=>renderGoal(),mini:`<div class="nh">${NBE[C.i]||'🍞'} 골목 이야기 ${story.ch+1}/7 · ${C.t}</div><p><b>${h.who}</b> ${C.in.map(x=>`“${x}”`).join(' ')}</p><div class="sgoal">📖 ${C.goal}</div>`});return}
  showCard(`<div class="stp"><i style="background:${nbC(C.i)}">${NBE[C.i]||'🍞'}</i><div><small>골목 이야기 ${story.ch+1}/7</small><b>${C.t}</b></div></div><p><b>${h.who}</b></p>${C.in.map(x=>`<p>“${x}”</p>`).join('')}<div class="sgoal">📖 ${C.goal}</div>`,'맡겨 주세요!',()=>renderGoal())}
 function storyEv(k,d={}){if(story.st!==1||story.ch>=STORY.length)return;const C=STORY[story.ch],r=C.ev(k,d);if(r==null||r===false||(!C.set&&r===0))return;
  if(C.set){if(story.set.includes(r))return;story.set.push(r);story.n=story.set.length}else if(C.max)story.n=Math.max(story.n,r);else story.n++;
@@ -754,7 +762,7 @@ function buildFestival(){if(festOn)return;festOn=true;const g=new THREE.Group();
   for(let j=1;j<16;j+=2){const q=pts[j],m=add(g,new THREE.ConeGeometry(.16,.34,3),cols[(j>>1)%5],q.x,q.y-.2,q.z,null,[Math.PI,0,0]);m.scale.z=.25;m.castShadow=false}}
  for(const x of [-16,-4,10])for(const s of [-1,1]){add(g,Cyl(.005,.005,.3,3),'#3b2c4a',x+s*.25,3.15,3.9);const l=add(g,Sph(.14,10,8),glow(cols[(x+20+s)%5|0]||'#e86f5a',.8),x+s*.25,2.92,3.9,[1,1.25,1]);l.castShadow=false}}
 function pickSit(){if(sit.d===dayN)return;sit={d:dayN,k:'',shown:false};if(dayN>=2&&Math.random()<.75){const ks=Object.keys(SIT);sit.k=ks[Math.floor(Math.random()*ks.length)]}save()}
-function sitCard(){if(!sit.k||sit.d!==dayN||sit.shown)return;sit.shown=true;save();const [ic,n,d]=SIT[sit.k];showCard(`<div class="capball sitb">${ic}</div><h2 class="cap">오늘의 골목: ${n}</h2><p style="text-align:center">${d}</p>`,'좋아요')}
+function sitCard(col){if(!sit.k||sit.d!==dayN||sit.shown)return;sit.shown=true;save();const [ic,n,d]=SIT[sit.k];if(col){col.push({k:'sit',mini:`<div class="nh">${ic} 오늘의 골목: ${n}</div><p>${d}</p>`});return}showCard(`<div class="capball sitb">${ic}</div><h2 class="cap">오늘의 골목: ${n}</h2><p style="text-align:center">${d}</p>`,'좋아요')}
 const upP=u=>S_('sale')?Math.round(u.p*.8):u.p,capP=()=>S_('sale')?15:25;
 const ordT=bulk=>Math.round(((bulk?100:70)+(weather===2?20:0))*(S_('slow')?1.4:S_('rush')?.8:1));
 const FEAT={book:['수첩',()=>tot.dl>=1],req:['손님 요청',()=>tot.dl>=2],shop:['장터',()=>tot.dl>=3]};let featSeen=null;
@@ -858,7 +866,8 @@ function emote(k){if(!open||ov||modal.classList.contains('show')||emoT>0)return;
  if(catMode===0&&Math.hypot(P.pos.x-cat.position.x,P.pos.z-cat.position.z)<6)setTimeout(()=>{catWake=2;sfx.meow();say(catL,k==='dance'?'냥냥♪':'냐앙?')},500);
  PROPS.forEach(p=>{if(p.kind==='bird'&&Math.abs(p.home.x-P.pos.x)<(k==='jump'?5:3))birdFly(p)});
  if(k==='dance'&&near.length>=2&&!daily.dance){daily.dance=1;setTimeout(()=>{coins+=3;stat.earn+=3;syncCoins();toast('골목 댄스 파티! 동전 +3');sfx.yay()},1700)}save()}
-$('#emo').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;audioInit();emote(b.dataset.e)});
+const emoSet=o=>{$('#emo').classList.toggle('on',o);$('#emoT').setAttribute('aria-expanded',o)};
+$('#emo').addEventListener('click',e=>{if(e.target.closest('#emoT')){audioInit();sfx.tok();emoSet(!$('#emo').classList.contains('on'));return}const b=e.target.closest('[data-e]');if(!b)return;audioInit();emote(b.dataset.e);emoSet(false)});
 /* ---------- 카드(편지·정산·이웃) ---------- */
 const LETTER={3:{t:'작은 선물',g:15},5:{t:'단골 편지',g:30}};
 const modal=$('#modal'),mq=[];
@@ -945,17 +954,17 @@ function applySeason(){buildSeasons();const S=season();if(S===seaNow)return;seaN
 function setWeather(w){weather=w;wpts.visible=w>0;wm.color.set('#ffffff');wm.map=wTex[w];wm.size=[8,16,10,13,15][w]*R.getPixelRatio();wm.opacity=[.9,.75,.95,.95,.95][w];wm.needsUpdate=true;mShown=-1;save()}
 const evb=$('#evb');let evbT=0;
 function banner(t,d=3.5){evb.textContent=t;evb.classList.add('show');evbT=d}
-function startEvent(){const opts=['gold'];if(tray.length)opts.push('cat','cat');if(HOUSES.some((h,i)=>NB[i]&&!h.order)){opts.push('bulk');if(lv>=5)opts.push('vip','vip')}const k=opts[Math.floor(Math.random()*opts.length)];
+function startEvent(){const opts=['gold','cat'];if(HOUSES.some((h,i)=>NB[i]&&!h.order)){opts.push('bulk');if(lv>=5)opts.push('vip','vip')}const k=opts[Math.floor(Math.random()*opts.length)];
  if(k==='gold'){ev={k,t:20};banner('황금 반죽 타임! 20초 동안 동전 2배',20);sfx.yay()}
  else if(k==='bulk'){const h=newOrder({bulk:true});if(h){banner(`단체 주문! ${h.who}에게 ${BREAD[h.order.b].n} 2개`);sfx.bell()}}
  else if(k==='vip'){const h=newOrder({vip:true});if(h){banner(`미식가 손님! ${h.who}에게 ★★★ ${BREAD[h.order.b].n}`,4.5);sfx.bell()}}
- else{ev={k};catMode=1;banner('길고양이가 빵을 노려요! 고양이를 톡!',8);sfx.meow()}}
+ else{ev={k};catMode=1;banner('길고양이가 놀러 왔어요! 톡 쓰다듬어 주세요',8);sfx.meow()}}
 function endEvent(){if(ev&&ev.k==='cat'&&catMode===1)catMode=2;if(ev&&ev.k==='gold'){evb.classList.remove('show');evbT=0}ev=null}
 const catHome=new THREE.Vector3(-6,1.05,5.35),cv=new THREE.Vector3();
 function shooCat(){if(catMode!==1)return;catMode=2;ev=null;coins+=2;stat.earn+=2;syncCoins();sfx.meow();say(catL,'냐앙~');toast('고양이를 쓰다듬었어요 +2');banner('고양이가 기분 좋게 돌아가요',2)}
 function catTick(dt){if(catMode===0)return;
  const tgt=catMode===1?cv.set(P.pos.x,0,P.pos.z):catHome;const dx=tgt.x-cat.position.x,dz=tgt.z-cat.position.z,l=Math.hypot(dx,dz);
- if(catMode===1){cat.position.y=Math.max(.12,cat.position.y-dt*3);if(l<.75){if(tray.length){tray.splice(Math.floor(Math.random()*tray.length),1);fillTray();combo=0;toast('앗! 고양이가 빵을 물고 갔어요');sfx.puff();renderGoal()}catMode=2;ev=null;return}}
+ if(catMode===1){cat.position.y=Math.max(.12,cat.position.y-dt*3);if(l<.75){sfx.meow();say(catL,'냐아~ 부비부비');toast('고양이가 다리에 부비부비 하고 가요');catMode=2;ev=null;return}}
  if(catMode===2&&l<.15){cat.position.copy(catHome);cat.rotation.y=0;catMode=0;return}
  const sp=(catMode===1?2.2:4)*dt;cat.position.x+=dx/l*Math.min(sp,l);cat.position.z+=dz/l*Math.min(sp,l);cat.rotation.y=Math.atan2(dz,-dx);
  if(catMode===2&&l<1.2)cat.position.y=Math.min(1.05,cat.position.y+dt*3)}
@@ -1025,7 +1034,7 @@ function labGo(){const s=ov.sel;if(s.length<2)return;const key=labKey(...s);if(l
 function ovMode(b){ov={st:'mode',b};oven.innerHTML=`<h3>${BREAD[b].n} 👑 장인<small>어떻게 구울까요?</small></h3><div class="mrow" style="flex-direction:column;gap:10px"><button class="b main" data-mode="hand" style="width:100%">직접 만들기<small style="display:block;font-size:14px">★★★·황금빵을 노려요</small></button><button class="b" data-mode="quick" style="width:100%">⚡ 빠른 굽기<small style="display:block;font-size:14px">미니게임 없이 바로 화덕에 (최대 ★★)</small></button><button class="b" id="ovBack" style="width:100%;min-height:40px;font-size:16px">뒤로</button></div>`}
 function ovStart(b){ov={st:'pick',b,i:0,sc:[]};if(mastery(b)>=1){ov.sc=[1];goStep(1);const k=$('#kt');if(k)k.textContent='첫 단계는 손에 익어서 척척!'}else goStep(0)}
 function closeOven(){setTimeout(renderOvs,0);if(ov&&ov.st==='wrap')finishWrap(lastW,true);ov=null;oven.classList.remove('show')}
-function finishWrap(w,silent){const it=ov.it;ov=null;it.w=w;lastW=w;tray.push(it);fillTray();oven.classList.remove('show');if(!silent){sfx.tok();toast(`${WRAP[w].n}에 담았어요`);if(OVS.some(s=>s&&ovState(s)!=='bake')&&tray.length<trayMax()||ovFree()>=0&&tray.length+ovOcc()<trayMax())openOven()}renderOvs()}
+function finishWrap(w,silent){const it=ov.it;ov=null;it.w=w;lastW=w;tray.push(it);fillTray();oven.classList.remove('show');if(!silent){sfx.tok();toast(`${WRAP[w].n}에 담았어요`);if(OVS.some(s=>s&&ovState(s)!=='bake')&&tray.length<trayMax())openOven()}renderOvs()}
 const RECIPE=[
  [{m:'mash',n:'치대기',t:'식빵 반죽 치대기'},{m:'pulse',n:'틀',t:'식빵 틀에 맞추기'},{m:'paint',n:'버터',t:'버터 바르기',c:'#f6d77a'}],
  [{m:'swipe',n:'접기',t:'버터 넣고 접기'},{m:'rhythm',n:'밀대',t:'밀대로 쭉쭉'},{m:'paint',n:'달걀물',t:'달걀물 바르기',c:'#f2b84a'}],
