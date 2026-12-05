@@ -221,6 +221,13 @@ h2.cap{text-align:center}
 #load svg{animation:ldb .6s ease-in-out infinite alternate}#load p{margin:10px 0 0;letter-spacing:2px}
 @keyframes ldb{from{transform:translateY(0) scale(1.05,.95)}to{transform:translateY(-18px) scale(.97,1.03)}}
 #load.hide{opacity:0;pointer-events:none}
+@media (orientation:landscape) and (max-height:520px){
+ #app{flex-direction:row-reverse}#card{width:min(360px,46vw);max-height:none;margin:8px;height:calc(100% - 16px);box-sizing:border-box;overflow:auto}
+ #receipt{width:min(230px,32vw)}#oven,#shop{width:min(400px,60vw);max-height:calc(100% - 20px);overflow:auto}#oven{bottom:8px}#shop{bottom:8px}
+ #help .paper{max-height:calc(100vh - 24px)}.ovl .paper{max-height:92%}
+ #menu,#emo{bottom:8px}#menu button,#emo button{height:40px}#tray{bottom:8px}#guide{bottom:72px}
+ #toast{font-size:24px;top:30%}
+}
 </style>
 </head>
 <body>
@@ -256,6 +263,7 @@ h2.cap{text-align:center}
     <p><b>⑤ 골목 놀이</b> 이웃·화분·가로등·나무통·빨래·참새를 톡 눌러 보세요. 숨은 동전이 있을지도! 오른쪽 아래 <b>안녕·폴짝·춤</b>으로 인사하면 이웃이 반응해요. 이웃을 하루 한 번 쓰다듬으면 하트 조각(2개 = ♥1).</p>
     <p><b>⑥ 요청과 포장</b> 손님이 "따끈하게", "별 셋", "리본 상자에" 같은 요청을 하면 맞춰 주세요. 보너스! 빵을 다 구우면 포장을 골라요. 이웃마다 좋아하는 포장이 있어요(이웃 수첩).</p>
     <p><b>⑦ 성장</b> 배달하면 경험치가 쌓여 <b>빵집 레벨</b>이 올라요. 레벨마다 새 빵·가게 꾸미기·미식가 손님이 열려요. 장터의 <b>꾸미기 캡슐</b>로 꽃관·산타 모자 같은 꾸미기를 모으고, <b>수첩</b>에서 빵 도감과 업적 보상을 챙겨요. ★★★ 노릇노릇한 빵은 가끔 <b>✨황금빵</b>이 돼요(동전 2배)!</p>
+    <p><b>⑨ 별사탕</b> 골목 바닥에 가끔 반짝이는 별사탕이 떨어져 있어요. 바닥을 톡 눌러 걸어가서 주우면 동전과 경험치! 주황색 황금 별사탕은 동전 5개.</p>
     <p><b>⑧ 매일 미션</b> 수첩의 <b>미션</b> 탭에 매일 새 미션 3개가 생겨요. 하트 5개 단골 이웃은 가끔 <b>단골 부탁</b>(★★★ + 좋아하는 포장)을 해요. 성공하면 캡슐권! 오른쪽 위 톱니(설정)에서 음악·효과음 크기, 가벼운 모드, <b>저장 코드</b>를 쓸 수 있어요.</p>
     <p>바닥을 톡 누르면 그쪽으로 걸어가요. 방향키·스페이스, 숫자 1·2·3(인사·폴짝·춤)도 돼요.</p>
     <div class="mrow"><button class="b" id="bSound">소리 끄기</button><button class="b main" id="hClose">문 열게요</button></div>
@@ -650,7 +658,7 @@ function pickBread(){const u=BREAD.map((x,i)=>i).filter(i=>lv>=BREAD[i].lv);retu
 function newOrder(o={}){const free=HOUSES.filter((h,i)=>NB[i]&&!h.order);if(!free.length)return null;const h=free[Math.floor(Math.random()*free.length)];const T=ordT(o.bulk)+(o.vip?20:0);h.order={b:pickBread(),n:o.bulk?2:1,t:T,tm:T,bulk:!!o.bulk};if(o.vip){h.order.vip=true;h.order.req='star'}const hi=HOUSES.indexOf(h);if(!o.bulk&&!o.vip&&(hearts[hi]||0)>=5&&FAV[hi]!=null&&Math.random()<.35){h.order.sp=true;h.order.req='wrap';h.order.t=h.order.tm=T+25}if(!o.bulk&&!o.vip&&!h.order.sp&&featOn('req')&&Math.random()<.55)h.order.req=['hot','star','wrap'][Math.floor(Math.random()*3)];
  if(open&&h.b){const i=HOUSES.indexOf(h);h.nbT=Math.max(h.nbT,2.6);say(h,h.order.sp?`특별한 날이야! ★★★ ${BREAD[h.order.b].n}, ${WRAP[FAV[i]].n}에 부탁해`:h.order.req?reqTxt(h.order.req,i):`${BREAD[h.order.b].n} 부탁해요!`)}renderOrders();ping();return h}
 function ping(){const rc=$('#receipt');rc.classList.remove('ping');void rc.offsetWidth;rc.classList.add('ping')}
-let rMin=innerWidth<700;try{const v=localStorage.getItem('dawnbake-rmin');if(v!==null)rMin=v==='1'}catch(e){}
+let rMin=innerWidth<700||innerHeight<520;try{const v=localStorage.getItem('dawnbake-rmin');if(v!==null)rMin=v==='1'}catch(e){}
 function setRMin(v){rMin=v;$('#receipt').classList.toggle('min',v);$('#rHead').setAttribute('aria-expanded',String(!v));try{localStorage.setItem('dawnbake-rmin',v?'1':'0')}catch(e){}}
 $('#rHead').addEventListener('click',()=>{audioInit();sfx.tok();setRMin(!rMin)});
 function renderOrders(){const L=HOUSES.map((h,i)=>({h,i})).filter(o=>o.h.order);
@@ -782,7 +790,7 @@ function nbBook(t){if(t)bookTab=t;showCard(bookHtml(bookTab),'닫기')}
 const ACH=[
  ['d1','첫 배달','빵을 처음 배달하기',()=>tot.dl>=1,5],['d50','배달 50번','골목 단골 배달부',()=>tot.dl>=50,30],['d200','골목의 전설','배달 200번',()=>tot.dl>=200,80],
  ['s10','별 셋 장인','★★★ 빵 10개 굽기',()=>tot.s3>=10,20],['c10','콤보 10','쉬지 않고 연속 배달 10번',()=>tot.combo>=10,25],['g1','반짝반짝','✨ 황금빵 처음 굽기',()=>tot.gold>=1,20],
- ['f20','보물찾기','숨은 동전 20개 찾기',()=>tot.found>=20,20],['cap10','캡슐 수집가','꾸미기 캡슐 10번 뽑기',()=>tot.cap>=10,20],['h3','단골 친구','이웃 3명과 하트 5개',()=>Object.values(hearts).filter(v=>v>=5).length>=3,40],
+ ['f20','보물찾기','숨은 동전 20개 찾기',()=>tot.found>=20,20],['p50','별사탕 수집가','길에서 별사탕 50개 줍기',()=>(tot.pick||0)>=50,30],['cap10','캡슐 수집가','꾸미기 캡슐 10번 뽑기',()=>tot.cap>=10,20],['h3','단골 친구','이웃 3명과 하트 5개',()=>Object.values(hearts).filter(v=>v>=5).length>=3,40],
  ['all','모든 빵 굽기','8가지 빵을 다 구워 보기',()=>BREAD.every((_,i)=>tot.mk[i]),50],['lv5','빵집 레벨 5','레벨 5 달성',()=>lv>=5,30],['own15','멋쟁이 반죽','유료·캡슐 꾸미기 15개 모으기',()=>owned.size>=15,40]];
 const achN=()=>ACH.filter(a=>!ach.includes(a[0])&&a[3]()).length+missions().filter(m=>!m.c&&msVal(m)>=m.g).length;let achLast=-1;
 function checkAch(){const n=achN(),b=$('#bNb');if(b)b.classList.toggle('dot',n>0);if(achLast>=0&&n>achLast)setTimeout(()=>{toast('🏅 업적 달성! 수첩에서 보상을 받아요');sfx.ding()},1300);achLast=n;return n}
@@ -790,9 +798,9 @@ const need=l=>60+l*40;
 function dm(){if(!daily.m||typeof daily.m!=='object')daily.m={dl:0,combo:0,s3:0,cap:0,bk:{}};if(!daily.m.bk)daily.m.bk={};return daily.m}
 function missions(){if(Array.isArray(daily.ms)&&daily.ms.length===3)return daily.ms;let sd=0;for(const ch of today())sd=(sd*31+ch.charCodeAt(0))%9973;const rnd=()=>(sd=(sd*7919+13)%9973)/9973;
  const ub=BREAD.map((_,i)=>i).filter(i=>lv>=BREAD[i].lv),bb=ub[Math.floor(rnd()*ub.length)];
- const pool=[{k:'dl',g:5},{k:'s3',g:3},{k:'bk',b:bb,g:2},{k:'found',g:2},{k:'pet',g:2},{k:'combo',g:4},{k:'cap',g:1}];const out=[];while(out.length<3){const x=pool.splice(Math.floor(rnd()*pool.length),1)[0];out.push({...x,c:false})}daily.ms=out;return out}
+ const pool=[{k:'dl',g:5},{k:'s3',g:3},{k:'bk',b:bb,g:2},{k:'found',g:2},{k:'pet',g:2},{k:'combo',g:4},{k:'cap',g:1},{k:'pick',g:5}];const out=[];while(out.length<3){const x=pool.splice(Math.floor(rnd()*pool.length),1)[0];out.push({...x,c:false})}daily.ms=out;return out}
 function msVal(m){const d=dm();return m.k==='found'?daily.found||0:m.k==='pet'?(daily.pet||[]).length:m.k==='bk'?d.bk[m.b]||0:d[m.k]||0}
-function msTxt(m){return{dl:`빵 ${m.g}번 배달하기`,s3:`★★★ 빵 ${m.g}개 굽기`,bk:`${(BREAD[m.b]||BREAD[0]).n} ${m.g}개 굽기`,found:`골목에서 숨은 동전 ${m.g}개 찾기`,pet:`이웃 ${m.g}명 쓰다듬기`,combo:`콤보 ${m.g} 만들기`,cap:'꾸미기 캡슐 1번 뽑기'}[m.k]}
+function msTxt(m){return{dl:`빵 ${m.g}번 배달하기`,s3:`★★★ 빵 ${m.g}개 굽기`,bk:`${(BREAD[m.b]||BREAD[0]).n} ${m.g}개 굽기`,found:`골목에서 숨은 동전 ${m.g}개 찾기`,pet:`이웃 ${m.g}명 쓰다듬기`,combo:`콤보 ${m.g} 만들기`,cap:'꾸미기 캡슐 1번 뽑기',pick:`길에서 별사탕 ${m.g}개 줍기`}[m.k]}
 const LVR={10:'캡슐권 2장 더!',12:'캡슐권 2장 더!',15:'캡슐권 3장 더!',20:'전설의 빵집! 캡슐권 5장',2:'새 빵 「멜론빵」 레시피',3:'장터에 가게 꾸미기가 열려요',4:'새 빵 「도넛」 레시피',5:'미식가 손님이 찾아와요',6:'새 빵 「바게트」 레시피',7:'황금빵이 더 자주 나와요',8:'새 빵 「딸기 케이크」 레시피'};
 function renderLv(){$('#lvn').textContent='Lv'+lv;$('#lvb').style.width=Math.min(100,xp/need(lv)*100)+'%'}
 function addXP(n){xp+=n;while(xp>=need(lv)){xp-=need(lv);lv++;levelUp(lv)}renderLv();save()}
@@ -984,6 +992,15 @@ new ResizeObserver(resize).observe(stage);resize();
 let camH=2.6,last=performance.now(),T=0,stepD=0,mShown=-1;const cL=new THREE.Vector3(P.pos.x,.6,0);
 function lerpA(a,b,k){const d=((b-a+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;return a+d*k}
 let idleT=0,fpsN=0,fpsT=0,fpsDone=false,occT=0;try{fpsDone=!!localStorage.getItem('dawnbake-fps')}catch(e){}
+const pickGeo=(()=>{const h=new THREE.Shape();for(let k=0;k<10;k++){const a=k/10*Math.PI*2+Math.PI/2,r=k%2?.24:.5;k?h.lineTo(Math.cos(a)*r,Math.sin(a)*r):h.moveTo(Math.cos(a)*r,Math.sin(a)*r)}const g=new THREE.ExtrudeGeometry(h,{depth:.14,bevelEnabled:true,bevelThickness:.06,bevelSize:.05,bevelSegments:2});g.center();return g})(),pickRing=new THREE.CircleGeometry(.36,20);
+const pickG=new THREE.Group();scene.add(pickG);const PICKS=[];let pickT=3;
+function pickSpawn(){const gold=Math.random()<.12;let x,z,k=0;do{const hw=Math.max(2,(cam.right-cam.left)/cam.zoom/2-1);x=Math.max(-21,Math.min(21,cL.x+(Math.random()*2-1)*hw));z=-2.2+Math.random()*5.3;k++}while(k<8&&Math.hypot(x-P.pos.x,z-P.pos.z)<1.8);
+ const m=new THREE.Mesh(pickGeo,glow(gold?'#ffb43a':'#ffe58a',gold?1:.6));m.material.transparent=true;m.scale.setScalar(gold?.78:.6);m.position.set(x,.6,z);m.castShadow=true;pickG.add(m);
+ const rg=new THREE.Mesh(pickRing,new THREE.MeshBasicMaterial({color:gold?'#ffb43a':'#fff2b0',transparent:true,opacity:.5,depthWrite:false}));rg.rotation.x=-Math.PI/2;rg.position.set(x,.02,z);pickG.add(rg);PICKS.push({m,rg,gold,t:0,life:24})}
+function pickTick(dt){pickT-=dt;if(pickT<=0){pickT=4+Math.random()*4;if(PICKS.length<3)pickSpawn()}
+ for(let k=PICKS.length-1;k>=0;k--){const o=PICKS[k];o.t+=dt;const m=o.m;m.rotation.y=Math.sin(o.t*2)*.6;m.rotation.z=Math.sin(o.t*1.3)*.2;m.position.y=.6+Math.sin(o.t*3)*.1;const fade=Math.max(0,Math.min(1,o.t*3,(o.life-o.t)/2));m.material.opacity=fade;o.rg.material.opacity=fade*(.35+Math.sin(o.t*4)*.15);o.rg.scale.setScalar(1+Math.sin(o.t*4)*.12);
+  if(Math.hypot(m.position.x-P.pos.x,m.position.z-P.pos.z)<.75&&P.y<.9){const c=o.gold?5:1;coins+=c;stat.earn+=c;syncCoins();sfx.coin();fxAt(m.position.clone().setY(1.2),o.gold?'✦':'+'+c,o.gold?5:2,o.gold?'#ffb43a':'#f2c94c');if(o.gold)toast('황금 별사탕! 동전 +5');dm().pick=(dm().pick||0)+1;tot.pick=(tot.pick||0)+1;addXP(2);checkAch();o.life=0}
+  if(o.t>=o.life){pickG.remove(m);pickG.remove(o.rg);m.material.dispose();o.rg.material.dispose();PICKS.splice(k,1)}}}
 const OCC=[];let occN=-1;const _b=new THREE.Box3(),_v=new THREE.Vector3();
 function occScan(){occN=scene.children.length;scene.children.forEach(o=>{if(o.userData.occ||o===me.root||!(o.isGroup||o.isMesh)||o.isPoints)return;o.userData.occ=1;_b.setFromObject(o);if(_b.isEmpty())return;const sz=_b.getSize(_v);if(_b.max.z<2.8||sz.x>4||sz.y<.5)return;
  const mats=[];o.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material)){m.material=m.material.clone();mats.push(m.material)}});if(mats.length)OCC.push({o,box:_b.clone(),mats,k:1,tk:1})})}
@@ -1035,6 +1052,7 @@ function loop(t){const rdt=(t-last)/1000,dt=Math.min(.05,rdt);last=t;T+=dt;
  if(mkT>0){mkT-=dt;mk.scale.setScalar(1+(.6-mkT));if(mkT<=0)mk.visible=false}
  // 가림 처리
  if(open&&(occT+=dt)>.1){occT=0;occTick()}
+ if(open)pickTick(dt);
  OCC.forEach(o=>{if(Math.abs(o.k-o.tk)<.01)return;o.k+=(o.tk-o.k)*Math.min(1,dt*10);o.mats.forEach(m=>{m.opacity=o.k;m.transparent=o.k<.99;m.depthWrite=o.k>.9})});
  // 카메라
  const tx=open?P.pos.x:P.pos.x,narrow=stage.clientWidth<stage.clientHeight;
