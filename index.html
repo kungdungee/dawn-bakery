@@ -255,6 +255,8 @@ h4.pk{margin:10px 0 6px;font-weight:400;font-size:18px}.pick em.ms{font-style:no
 .ovw{width:240px;max-width:100%;height:180px;margin:6px auto;border:3px solid var(--ink);border-radius:120px 120px 16px 16px;background:#6a4a42;padding:14px;box-sizing:border-box}.ovin{position:relative;width:100%;height:100%;border-radius:100px 100px 10px 10px;background:radial-gradient(circle at 50% 85%,#ffb35a,#d0602a 60%,#7a2e1e);overflow:hidden;border:2px solid #2b1d16}
 .bk2{position:absolute;left:12%;right:12%;bottom:4%;height:72%;transform-origin:50% 100%}.bk2 svg{width:100%;height:100%}.stm{position:absolute;left:0;right:0;top:2%;text-align:center;font-size:28px;color:#fff;opacity:0;animation:stmf 1.2s ease-in-out infinite alternate}@keyframes stmf{to{transform:translateY(-6px)}}
 .wrapv{width:130px;height:105px;margin:0 auto}.wrapv svg{width:100%;height:100%}#oven h3 .oh{display:inline-flex;gap:6px;align-items:center}#ovLab{min-height:36px;font-size:15px;padding:0 10px}
+.obar{position:relative;width:240px;max-width:100%;height:14px;margin:0 auto 6px;border:2px solid var(--ink);border-radius:8px;background:linear-gradient(90deg,#fbf1dc 0,#fbf1dc var(--a),#f2c94c var(--a),#e9a64a var(--b),#5a3a2a var(--b));box-sizing:border-box}.obar i{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;background:var(--ink);border-radius:2px}
+#take.hot{background:#e86f5a;animation:hotp .3s ease-in-out infinite alternate}@keyframes hotp{to{transform:scale(1.04)}}@keyframes hintp{to{transform:translateY(-3px)}}.kf .b.hint{background:#f2c94c;animation:hintp .6s ease-in-out infinite alternate}
 </style>
 </head>
 <body>
@@ -282,7 +284,7 @@ h4.pk{margin:10px 0 6px;font-weight:400;font-size:18px}.pick em.ms{font-style:no
    <div id="modal" class="ovl"><div class="paper" id="mcard"></div></div>
    <div id="help"><div class="paper">
     <p><b>새벽 빵집 골목</b> 하는 법</p>
-    <p><b>① 빵 만들기</b> 아래 갈색 버튼을 누르면 빵집으로 가요. 반죽을 손가락으로 꾹꾹 <b>치대요</b>(질면 🌾밀가루, 마르면 💧물). 빵마다 손동작이 달라요: <b>식빵</b> 세 번 접기 · <b>크루아상</b> 돌돌 말기 · <b>단팥빵</b> 빙 둘러 오므리기 · <b>바게트</b> 쭉 늘이고 칼집. 토핑은 원하는 곳에 톡톡! 마지막엔 <b>오븐 창</b>을 보고 노릇노릇해졌을 때 꺼내요. 너무 허옇거나 까매지면 실패!</p>
+    <p><b>① 빵 만들기</b> 아래 갈색 버튼을 누르면 빵집으로 가요. 반죽을 손가락으로 꾹꾹 <b>치대요</b>(질면 🌾밀가루, 마르면 💧물). 빵마다 손동작이 달라요: <b>식빵</b> 세 번 접기 · <b>크루아상</b> 돌돌 말기 · <b>단팥빵</b> 빙 둘러 오므리기 · <b>바게트</b> 쭉 늘이고 칼집. 토핑은 원하는 곳에 톡톡! 마지막엔 <b>오븐 창</b>을 보고, 아래 막대가 <b>노란 칸</b>에 오면 꺼내요. 너무 일찍 누르면 조금 더 구워 주고, 까맣게 타면 실패!</p>
     <p><b>② 배달하기</b> 구운 빵은 머리 위 쟁반에 올라가요. 버튼이 "OO에게 배달"로 바뀌면 누르세요. 노란 화살표 집으로 알아서 걸어가요.</p>
     <p><b>③ 동전 모으기</b> 별이 많을수록, 빨리(따끈하게) 배달할수록, 연속으로 배달할수록(콤보) 동전이 늘어요. 주문 시간이 다 되면 손님이 돌아가요.</p>
     <p><b>④ 이웃과 친해지기</b> 배달하면 이웃이 문밖에 나와요. 하트가 쌓이면 편지와 선물이 와요. 8번 배달하면 하루 장사가 끝나요.</p>
@@ -1055,15 +1057,15 @@ const svgWS=h=>`<svg viewBox="0 0 100 80">${h}</svg>`;
 const HAND={
  knead:{init(){const c=Math.random();ov.cond=c<.4?'ok':c<.7?'wet':'dry';Object.assign(ov,{prog:0,wrong:0,t:0,go:false});
    return WS('<div class="kd" id="kd"></div>','<div class="kst" id="kst"></div><div class="pbar"><i id="kb"></i></div><div class="mrow kf"><button class="b" data-kf="flour">🌾 밀가루</button><button class="b" data-kf="water">💧 물</button></div>')},
-  draw(){const d=$('#kd'),k=$('#kst'),kb=$('#kb');if(d)d.classList.remove('ok','wet','dry'),d.classList.add(ov.cond);if(k)k.textContent={ok:'좋은 반죽이에요. 쭉쭉 치대요!',wet:'반죽이 질어요… 끈적끈적',dry:'반죽이 말랐어요… 쩍쩍 갈라져요'}[ov.cond];if(kb)kb.style.width=Math.min(100,ov.prog*100)+'%'},
+  draw(){const d=$('#kd'),k=$('#kst'),kb=$('#kb');if(d)d.classList.remove('ok','wet','dry'),d.classList.add(ov.cond);if(k)k.textContent={ok:'좋은 반죽이에요. 쭉쭉 치대요!',wet:'반죽이 질어요 → 🌾밀가루를 넣어요',dry:'반죽이 말랐어요 → 💧물을 넣어요'}[ov.cond];document.querySelectorAll('[data-kf]').forEach(b=>b.classList.toggle('hint',b.dataset.kf===(ov.cond==='wet'?'flour':ov.cond==='dry'?'water':'')));if(kb)kb.style.width=Math.min(100,ov.prog*100)+'%'},
   down(x,y){ov.go=true;ov.sx=x;ov.sy=y;ov.lx=x;ov.ly=y;const d=$('#kd');if(d)d.style.transition='none'},
   move(x,y){const d=$('#kd'),dx=x-ov.sx,dy=y-ov.sy;if(d)d.style.transform=`translate(${dx*110}px,${dy*80}px) scale(${1+Math.abs(dx)*.9-Math.abs(dy)*.25},${1+Math.abs(dy)*.8-Math.abs(dx)*.3})`;
-   const m=Math.hypot(x-ov.lx,y-ov.ly);ov.lx=x;ov.ly=y;ov.prog=Math.min(1,ov.prog+m*(ov.cond==='ok'?.55:.15));if(AU.c&&Math.random()<m*5)noise(now(),.05,{v:.05,f:500+Math.random()*300});HAND.knead.draw();if(ov.prog>=1)HAND.knead.end()},
+   const m=Math.hypot(x-ov.lx,y-ov.ly);ov.lx=x;ov.ly=y;ov.prog=Math.min(1,ov.prog+m*(ov.cond==='ok'?1.1:.35));if(AU.c&&Math.random()<m*5)noise(now(),.05,{v:.05,f:500+Math.random()*300});HAND.knead.draw();if(ov.prog>=1)HAND.knead.end()},
   up(){const d=$('#kd');if(d){d.style.transition='transform .4s cubic-bezier(.3,1.9,.5,1)';d.style.transform=''}if(AU.c)tone(now(),180,.08,{type:'triangle',v:.1,f2:120})},
   fix(k){if(ov.wait>0)return;ov.go=true;const want=ov.cond==='wet'?'flour':ov.cond==='dry'?'water':null;
-   if(k===want){ov.cond='ok';sfx.ding();toast(k==='flour'?'밀가루 톡톡! 이제 딱 좋아요':'물 한 방울! 이제 촉촉해요')}else{ov.wrong++;ov.cond=k==='flour'?'dry':'wet';sfx.puff();toast(k==='flour'?'앗, 밀가루가 너무 많아요':'앗, 물이 너무 많아요')}HAND.knead.draw()},
-  tick(dt){if(!ov.go)return;ov.t+=dt;const kt=$('#kt');if(kt)kt.textContent=ov.t.toFixed(1)+'초';if(ov.t>14)HAND.knead.end()},
-  end(){if(ov.st!=='knead')return;const tf=ov.t<=5?1:Math.max(.5,1-(ov.t-5)/10),sc=Math.max(.2,Math.min(1,ov.prog*tf*(ov.cond==='ok'?1:.7)*(ov.wrong?.85:1)));ov.dr=null;HAND.knead.up();stepDone(sc,sc>=.9?'쫀득쫀득 완벽한 반죽!':sc>=.6?'잘 치댔어요':'반죽이 조금 아쉬워요')}},
+   if(k===want){ov.cond='ok';sfx.ding();toast(k==='flour'?'밀가루 톡톡! 이제 딱 좋아요':'물 한 방울! 이제 촉촉해요')}else if(want){ov.wrong++;sfx.puff();toast(want==='flour'?'질 땐 밀가루예요!':'마를 땐 물이에요!')}else{toast('지금 반죽은 딱 좋아요! 그냥 치대요')}HAND.knead.draw()},
+  tick(dt){if(!ov.go)return;ov.t+=dt;const kt=$('#kt');if(kt)kt.textContent=ov.t.toFixed(1)+'초';if(ov.t>20)HAND.knead.end()},
+  end(){if(ov.st!=='knead')return;const tf=ov.t<=9?1:Math.max(.7,1-(ov.t-9)/20),sc=Math.max(.4,Math.min(1,ov.prog*tf*(ov.cond==='ok'?1:.8)*(ov.wrong?.95:1)));ov.dr=null;HAND.knead.up();stepDone(sc,sc>=.9?'쫀득쫀득 완벽한 반죽!':sc>=.6?'잘 치댔어요':'반죽이 조금 아쉬워요')}},
  fold:{init(){Object.assign(ov,{k:0,err:[],fx:null,e0:0,sk:Math.random()<.5?-1:1});return WS('<div id="wsv"></div>','<div class="kst" id="kst">왼쪽 끝을 잡아 ▼까지!</div>')},
   draw(){const k=ov.k,fx=ov.fx;let h='';
    if(k===0){const L=fx!=null&&fx>40?40:20;h+=`<rect x="${L}" y="24" width="${80-L}" height="32" rx="3" fill="${DC}" ${DS}/><line x1="40" y1="22" x2="40" y2="58" stroke="#b89a7a" stroke-dasharray="2 2"/><line x1="60" y1="22" x2="60" y2="58" stroke="#b89a7a" stroke-dasharray="2 2"/><text x="60" y="19" text-anchor="middle" font-size="7" fill="#e86f5a">▼</text>`;if(fx!=null&&fx>40)h+=`<rect x="40" y="25" width="${Math.min(45,fx-40)}" height="30" rx="2" fill="#ead0a0" ${DS}/>`}
@@ -1071,34 +1073,34 @@ const HAND={
     if(k===1){h+=`<line x1="60" y1="22" x2="60" y2="58" stroke="#b89a7a" stroke-dasharray="2 2"/><text x="40" y="19" text-anchor="middle" font-size="7" fill="#e86f5a">▼</text>`;if(fx!=null&&fx<60)h+=`<rect x="${Math.max(15,fx)}" y="26" width="${60-Math.max(15,fx)}" height="28" rx="2" fill="#e2c08c" ${DS}/>`}
     else h+=`<rect x="40" y="26" width="${Math.max(2,20+ov.e1)}" height="28" rx="2" fill="#e2c08c" ${DS}/>`}
    $('#wsv').innerHTML=svgWS(h)},
-  down(x){x*=100;if(ov.k===0&&x<46||ov.k===1&&x>54){ov.fx=x;HAND.fold.draw()}},
+  down(x){x*=100;if(ov.k===0&&x<50||ov.k===1&&x>50){ov.fx=x;HAND.fold.draw()}},
   move(x){if(ov.fx==null)return;ov.fx=x*100;HAND.fold.draw()},
   up(x){if(ov.fx==null)return;const f=x*100;ov.fx=null;if(AU.c)tone(now(),220+ov.k*60,.1,{type:'triangle',v:.12});
-   if(ov.k===0){if(f<44){HAND.fold.draw();return}ov.e0=f-60;ov.err.push(Math.abs(f-60)/20);ov.k=1;$('#kst').textContent='이번엔 오른쪽 끝을 ▼까지!'}
-   else{if(f>56){HAND.fold.draw();return}ov.e1=40-f;ov.err.push(Math.abs(f-40)/20);ov.k=2;const a=(ov.err[0]+ov.err[1])/2;ov.shapeErr=a*.9;HAND.fold.draw();const sc=Math.max(.2,Math.min(1,1-a*1.4));stepDone(sc,sc>=.9?'반듯하게 3단 접기!':sc>=.6?'조금 삐뚤지만 괜찮아요':'삐뚤빼뚤 접혔어요');return}
+   if(ov.k===0){if(f<38){HAND.fold.draw();return}ov.e0=f-60;ov.err.push(Math.max(0,Math.abs(f-60)-7)/20);ov.k=1;$('#kst').textContent='이번엔 오른쪽 끝을 ▼까지!'}
+   else{if(f>62){HAND.fold.draw();return}ov.e1=40-f;ov.err.push(Math.max(0,Math.abs(f-40)-7)/20);ov.k=2;const a=(ov.err[0]+ov.err[1])/2;ov.shapeErr=a*.9;HAND.fold.draw();const sc=Math.max(.5,Math.min(1,1-a*.9));stepDone(sc,sc>=.9?'반듯하게 3단 접기!':sc>=.6?'조금 삐뚤지만 괜찮아요':'삐뚤빼뚤 접혔어요');return}
    HAND.fold.draw()}},
  roll:{init(){Object.assign(ov,{ry:70,dev:0,n:0,rx:50,on:false,sk:Math.random()<.5?-1:1});return WS('<div id="wsv"></div>','<div class="kst" id="kst">아래쪽 반죽을 잡고 위로!</div>')},
   draw(){const ry=ov.ry,w=30*(ry-10)/60,xl=50-w,xr=50+w;let h=`<line x1="50" y1="8" x2="50" y2="72" stroke="#b89a7a" stroke-dasharray="2 2"/><polygon points="50,10 ${xl},${ry} ${xr},${ry}" fill="${DC}" ${DS} stroke-linejoin="round"/>`;
    if(ry<70){const rr=4+(70-ry)*.1,cx=50+(ov.rx-50)*.35;h+=`<ellipse cx="${cx}" cy="${ry}" rx="${w+5}" ry="${rr}" fill="#e2b06a" ${DS}/>`;for(let k=-1;k<=1;k++)h+=`<path d="M${cx+k*(w*.5)} ${ry-rr*.8} q2 ${rr*.8} 0 ${rr*1.6}" fill="none" stroke="#b07a3a" stroke-width="1"/>`}
    $('#wsv').innerHTML=svgWS(h)},
-  down(x,y){if(Math.abs(y*80-ov.ry)<16){ov.on=true;ov.rx=x*100}},
-  move(x,y){if(!ov.on)return;const Y=y*80;ov.rx=x*100;if(Y<ov.ry){ov.ry=Math.max(12,Y);ov.dev+=Math.abs(x*100-50);ov.n++;if(AU.c&&Math.random()<.15)noise(now(),.04,{v:.04,f:700})}HAND.roll.draw();if(ov.ry<=16)HAND.roll.end()},
+  down(x,y){if(y*80>ov.ry-30){ov.on=true;ov.rx=x*100}},
+  move(x,y){if(!ov.on)return;const Y=y*80;ov.rx=x*100;if(Y<ov.ry){ov.ry=Math.max(12,Y);ov.dev+=Math.max(0,Math.abs(x*100-50)-8);ov.n++;if(AU.c&&Math.random()<.15)noise(now(),.04,{v:.04,f:700})}HAND.roll.draw();if(ov.ry<=20)HAND.roll.end()},
   up(){ov.on=false},
-  end(){if(ov.st!=='roll')return;ov.dr=null;const a=ov.n?ov.dev/ov.n/18:0;ov.shapeErr=Math.min(1,a);const sc=Math.max(.2,Math.min(1,1-a*.9));stepDone(sc,sc>=.9?'예쁘게 돌돌 말았어요!':sc>=.6?'살짝 비뚤게 말렸어요':'꼬불꼬불 말렸어요')}},
+  end(){if(ov.st!=='roll')return;ov.dr=null;const a=ov.n?ov.dev/ov.n/25:0;ov.shapeErr=Math.min(1,a);const sc=Math.max(.5,Math.min(1,1-a*.7));stepDone(sc,sc>=.9?'예쁘게 돌돌 말았어요!':sc>=.6?'살짝 비뚤게 말렸어요':'꼬불꼬불 말렸어요')}},
  pinch:{init(){Object.assign(ov,{bins:Array(24).fill(0),inb:0,tot:0,t:0,go:false,sk:Math.random()<.5?-1:1});return WS('<div id="wsv"></div>','<div class="kst" id="kst">반죽 가장자리를 손가락으로 빙 둘러요</div>')},
   cov(){return ov.bins.filter(Boolean).length/24},
   draw(){const c=HAND.pinch.cov(),r=26-c*8;let h=`<circle cx="50" cy="40" r="30" fill="none" stroke="#e0cdb5" stroke-dasharray="2 3"/><circle cx="50" cy="40" r="${r}" fill="${DC}" ${DS}/><circle cx="50" cy="40" r="${13*(1-c*.85)}" fill="#7a3a30"/>`;
    ov.bins.forEach((v,k)=>{if(!v)return;const a=(k+.5)/24*Math.PI*2,c1=Math.cos(a),s1=Math.sin(a);h+=`<line x1="${50+c1*(r-1)}" y1="${40+s1*(r-1)}" x2="${50+c1*(r-7)}" y2="${40+s1*(r-7)}" stroke="#c49a6a" stroke-width="1.4" stroke-linecap="round"/>`});
    $('#wsv').innerHTML=svgWS(h)},
   down(x,y){ov.go=true;HAND.pinch.move(x,y)},
-  move(x,y){const dx=x*100-50,dy=y*80-40,d=Math.hypot(dx,dy);ov.tot++;if(d>15&&d<38){ov.inb++;const b=Math.floor(((Math.atan2(dy,dx)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*24);if(!ov.bins[b]){ov.bins[b]=1;if(AU.c)tone(now(),400+HAND.pinch.cov()*400,.05,{type:'triangle',v:.06})}}HAND.pinch.draw();if(HAND.pinch.cov()>=.92)HAND.pinch.end()},
-  tick(dt){if(ov.go){ov.t+=dt;const kt=$('#kt');if(kt)kt.textContent=Math.max(0,10-ov.t).toFixed(1)+'초';if(ov.t>10)HAND.pinch.end()}},
-  end(){if(ov.st!=='pinch')return;ov.dr=null;const c=HAND.pinch.cov(),q=ov.tot?ov.inb/ov.tot:0;ov.shapeErr=Math.min(1,(1-q)*1.2+(1-c));const sc=Math.max(.2,Math.min(1,c*(.6+.4*q)));stepDone(sc,sc>=.9?'꼭꼭 예쁘게 오므렸어요!':sc>=.6?'팥이 살짝 보여요':'팥이 삐져나왔어요')}},
+  move(x,y){const dx=x*100-50,dy=y*80-40,d=Math.hypot(dx,dy);ov.tot++;if(d>8&&d<46){ov.inb++;const b=Math.floor(((Math.atan2(dy,dx)+Math.PI*2)%(Math.PI*2))/(Math.PI*2)*24);if(!ov.bins[b]){ov.bins[b]=1;if(AU.c)tone(now(),400+HAND.pinch.cov()*400,.05,{type:'triangle',v:.06})}}HAND.pinch.draw();if(HAND.pinch.cov()>=.8)HAND.pinch.end()},
+  tick(dt){if(ov.go){ov.t+=dt;const kt=$('#kt');if(kt)kt.textContent=Math.max(0,20-ov.t).toFixed(0)+'초';if(ov.t>20)HAND.pinch.end()}},
+  end(){if(ov.st!=='pinch')return;ov.dr=null;const c=HAND.pinch.cov(),q=ov.tot?ov.inb/ov.tot:0;ov.shapeErr=Math.min(1,(1-q)*1.2+(1-c));const sc=Math.max(.45,Math.min(1,Math.min(1,c/.8)*(.85+.15*q)));stepDone(sc,sc>=.9?'꼭꼭 예쁘게 오므렸어요!':sc>=.6?'팥이 살짝 보여요':'팥이 삐져나왔어요')}},
  stretch:{init(){Object.assign(ov,{len:30,on:false,dev:0,n:0,sy:40,sk:Math.random()<.5?-1:1});return WS('<div id="wsv"></div>','<div class="kst" id="kst">반죽 오른쪽 끝을 잡고 ▼까지 쭉!</div>')},
   draw(){const L=ov.len,th=Math.max(9,26-(L-30)*.25),cy=40+(ov.sy-40)*.25;$('#wsv').innerHTML=svgWS(`<line x1="82" y1="14" x2="82" y2="66" stroke="#e86f5a" stroke-dasharray="2 2"/><text x="82" y="12" text-anchor="middle" font-size="7" fill="#e86f5a">▼</text><path d="M12 ${40-th/2} L${L} ${cy-th/2} Q${L+th/2} ${cy} ${L} ${cy+th/2} L12 ${40+th/2} Q${12-th/2} 40 12 ${40-th/2}z" fill="${DC}" ${DS} stroke-linejoin="round"/>`)},
-  down(x,y){if(Math.abs(x*100-ov.len)<16){ov.on=true}},
-  move(x,y){if(!ov.on)return;ov.len=Math.max(20,Math.min(98,x*100));ov.sy=y*80;ov.dev+=Math.abs(y*80-40);ov.n++;HAND.stretch.draw()},
-  up(){if(!ov.on)return;ov.on=false;const e=Math.abs(ov.len-82)/20,d=ov.n?ov.dev/ov.n/40:0;ov.shapeErr=Math.min(1,e*.8+d);if(AU.c)tone(now(),160,.12,{type:'triangle',v:.12,f2:240});const sc=Math.max(.2,Math.min(1,1-e*1.5-Math.min(.3,d)));stepDone(sc,sc>=.9?'딱 알맞은 길이!':ov.len<82?'조금 짧아요':'조금 길어요')}},
+  down(x,y){if(x*100<ov.len+18){ov.on=true;ov.gx=x*100-ov.len}},
+  move(x,y){if(!ov.on)return;ov.len=Math.max(20,Math.min(98,x*100-(ov.gx||0)));ov.sy=y*80;ov.dev+=Math.max(0,Math.abs(y*80-40)-10);ov.n++;HAND.stretch.draw()},
+  up(){if(!ov.on)return;ov.on=false;if(ov.len<55){HAND.stretch.draw();return}const e=Math.max(0,Math.abs(ov.len-82)-8)/20,d=ov.n?ov.dev/ov.n/40:0;ov.shapeErr=Math.min(1,e*.8+d);if(AU.c)tone(now(),160,.12,{type:'triangle',v:.12,f2:240});const sc=Math.max(.5,Math.min(1,1-e*1.1-Math.min(.2,d)));stepDone(sc,sc>=.9?'딱 알맞은 길이!':ov.len<82?'조금 짧아요':'조금 길어요')}},
  slash:{init(){Object.assign(ov,{cuts:[],cur:null,G:[30,50,70].map(c=>[c-7,48,c+7,32])});ov.marks=ov.marks||[];return WS('<div id="wsv"></div>','<div class="kst" id="kst">점선을 따라 3번 쓱!</div>')},
   draw(){let h=`<rect x="12" y="30" width="76" height="20" rx="10" fill="#e9c08a" ${DS}/>`;ov.G.forEach((g,k)=>{if(!ov.cuts.some(c=>c.g===k))h+=`<line x1="${g[0]}" y1="${g[1]}" x2="${g[2]}" y2="${g[3]}" stroke="#a86a3a" stroke-dasharray="2 2"/>`});
    ov.cuts.forEach(c=>h+=`<line x1="${c.a}" y1="${c.b}" x2="${c.c}" y2="${c.d}" stroke="#fff3dc" stroke-width="2.4" stroke-linecap="round"/>`);if(ov.cur)h+=`<line x1="${ov.cur[0]}" y1="${ov.cur[1]}" x2="${ov.cur[2]}" y2="${ov.cur[3]}" stroke="#3b2c4a" stroke-width="1" stroke-linecap="round"/>`;
@@ -1109,18 +1111,20 @@ const HAND={
    const mx=(c[0]+c[2])/2,my=(c[1]+c[3])/2;let best=-1,bd=1e9;ov.G.forEach((g,k)=>{if(ov.cuts.some(q=>q.g===k))return;const d=Math.hypot(mx-(g[0]+g[2])/2,my-(g[1]+g[3])/2);if(d<bd){bd=d;best=k}});if(best<0)return;
    const g=ov.G[best],e=Math.min(Math.hypot(c[0]-g[0],c[1]-g[1])+Math.hypot(c[2]-g[2],c[3]-g[3]),Math.hypot(c[2]-g[0],c[3]-g[1])+Math.hypot(c[0]-g[2],c[1]-g[3]))/2;
    ov.cuts.push({g:best,a:c[0],b:c[1],c:c[2],d:c[3],e});if(AU.c)noise(now(),.12,{v:.12,f:2600,q:1});const X=v=>(4+(v-12)/76*40).toFixed(1),Y=v=>(14+(v-30)/20*12).toFixed(1);ov.marks.push(`<path d="M${X(c[0])} ${Y(c[1])}L${X(c[2])} ${Y(c[3])}" stroke="#fff3dc" stroke-width="1.6" stroke-linecap="round"/>`);HAND.slash.draw();
-   if(ov.cuts.length>=3){const a=ov.cuts.reduce((s,q)=>s+q.e,0)/3,sc=Math.max(.2,Math.min(1,1-Math.max(0,a-2)/12));stepDone(sc,sc>=.9?'칼집이 아주 멋져요!':sc>=.6?'칼집이 조금 삐뚤어요':'칼집이 엉망이에요…')}}},
+   if(ov.cuts.length>=3){const a=ov.cuts.reduce((s,q)=>s+q.e,0)/3,sc=Math.max(.5,Math.min(1,1-Math.max(0,a-6)/20));stepDone(sc,sc>=.9?'칼집이 아주 멋져요!':sc>=.6?'칼집이 조금 삐뚤어요':'칼집이 엉망이에요…')}}},
  deco:{init(){ov.tp=0;ov.deco=ov.deco||[];const T=TOPS[ov.b]||TOPS[0];return WS('<div id="dprev"></div>',`<div class="tps">${T.map((t,k)=>`<button data-tp="${k}" class="${k?'':'on'}"><i style="background:${t[1]}"></i>${t[0]}</button>`).join('')}</div><button class="b main" id="decoOk" style="width:100%;margin-top:4px">다 됐어요!</button>`)},
   draw(){const d=$('#dprev');if(d)d.innerHTML=madeSvg(ov);document.querySelectorAll('[data-tp]').forEach(b=>b.classList.toggle('on',+b.dataset.tp===ov.tp))},
   down(x,y){const W=ov.dr.width,H=ov.dr.height,u=(x*W-8)/(W-16),v=(y*H-8)/(H-16);if(u<.06||u>.94||v<.12||v>.92)return;if(ov.deco.length>=18){toast('토핑이 가득해요!');return}const T=TOPS[ov.b]||TOPS[0];ov.deco.push(topSvg(T[ov.tp],u*48,v*40));if(AU.c)tone(now(),700+Math.random()*300,.05,{type:'triangle',v:.08});HAND.deco.draw()},
   end(){const n=ov.deco.length;stepDone(n>=3?1:.85,n>=8?'알록달록 정성 가득!':n>=3?'예쁘게 꾸몄어요!':'담백하게 완성!')}}};
 // 오븐 창: 눈으로 보고 꺼내기
-function bakeStart(b,prep,quick){const o=ov||{};ov={st:'oven',b,prep,quick:!!quick,p:0,wait:0,sc:o.sc||[],sp:(S_('oven')?1.45:1)*(.13+Math.random()*.035),shapeErr:o.b===b?o.shapeErr:0,sk:o.sk,marks:o.b===b?o.marks:null,deco:o.b===b?o.deco:null};
- oven.innerHTML=`<h3>${BREAD[b].n} 굽기<small>노릇노릇해지면 꺼내요!</small></h3>${stepsBar(b,RECIPE[b].length)}<div class="ovw"><div class="ovin"><div class="bk2" id="bk2">${madeSvg(ov)}</div><div class="stm" id="stm">♨</div></div></div><button class="b main" id="take" style="width:100%">꺼내기!</button>`;if(AU.c)noise(now(),.4,{v:.12,f:900,type:'lowpass'})}
+function bakeStart(b,prep,quick){const o=ov||{};ov={st:'oven',b,prep,quick:!!quick,p:0,wait:0,sc:o.sc||[],sp:(S_('oven')?1.45:1)*(.12+Math.random()*.03),shapeErr:o.b===b?o.shapeErr:0,sk:o.sk,marks:o.b===b?o.marks:null,deco:o.b===b?o.deco:null};
+ oven.innerHTML=`<h3>${BREAD[b].n} 굽기<small>노릇노릇해지면 꺼내요!</small></h3>${stepsBar(b,RECIPE[b].length)}<div class="ovw"><div class="ovin"><div class="bk2" id="bk2">${madeSvg(ov)}</div><div class="stm" id="stm">♨</div></div></div><div class="obar" id="obar" style="--a:${ovPW()[0]/1.2*100}%;--b:${ovPW()[1]/1.2*100}%"><i></i></div><button class="b main" id="take" style="width:100%">꺼내기!</button>`;if(AU.c)noise(now(),.4,{v:.12,f:900,type:'lowpass'})}
+const ovPW=()=>ups.has('oven')?[.5,.92]:[.55,.87];
 function ovenTick(dt){ov.p+=dt*ov.sp;const p=ov.p,e=$('#bk2'),st=$('#stm');
  if(e){e.style.filter=p<.7?`brightness(${(1.3-p*.43).toFixed(3)}) saturate(${(.3+p).toFixed(3)})`:`brightness(${Math.max(.22,1-(p-.7)*1.9).toFixed(3)}) saturate(${(1+(p-.7)).toFixed(3)}) sepia(${Math.min(1,(p-.7)*2).toFixed(3)})`;e.style.transform=`scale(${(.8+Math.min(p,.65)*.35).toFixed(3)})`}
  if(st){st.style.opacity=p>.5?Math.min(1,(p-.5)*4):0;st.textContent=p>.9?'💨':'♨';st.style.color=p>.9?'#555':'#fff'}
- if(p>1.1)takeOut()}
+ const nb=$('#obar i');if(nb)nb.style.left=Math.min(100,p/1.2*100)+'%';const tk=$('#take');if(tk){const pw=ovPW();tk.classList.toggle('hot',p>pw[1]);tk.textContent=p>pw[1]?'얼른 꺼내요!':'꺼내기!'}
+ if(p>1.2)takeOut()}
 function finishBake(b,prep,r,quick,o){const m0=mastery(b),q=Math.max(1,Math.min(3,(prep>=.8?3:prep>=.5?2:1)+(r==='p'?0:-1)));sfx.ding();P.vy=4;const gold=!quick&&r==='p'&&q===3&&Math.random()<(lv>=7?.15:.08)*(S_('gold')?2.5:1);const mk=tot.mk[b]||{n:0,best:0};mk.n++;mk.best=Math.max(mk.best,q);tot.mk[b]=mk;if(q===3){tot.s3++;dm().s3++}storyEv('bake',{q,b});dm().bk[b]=(dm().bk[b]||0)+1;if(gold){tot.gold++;setTimeout(sfx.yay,200);fxAt(new THREE.Vector3(P.pos.x,1.6,P.pos.z),'✦',6,'#f2c94c')}checkAch();save();
  const m1=mastery(b);if(m1>m0)setTimeout(()=>{sfx.yay();toast(m1===2?`👑 ${BREAD[b].n} 장인! 이제 ⚡빠른 굽기를 할 수 있어요`:`🙌 ${ig(BREAD[b].n)} 손에 익었어요! 첫 단계는 척척 넘어가요`)},1500);
  const nd=(o.deco||[]).length,se=o.shapeErr||0,note=nd>=8?'토핑이 알록달록! 이웃들이 좋아하겠어요':se>.5?'모양이 삐뚤빼뚤… 그래도 정이 가요':nd>=3?'정성껏 꾸민 빵이에요':'';
@@ -1194,9 +1198,8 @@ addEventListener('pointermove',e=>{if(ov&&ov.dr&&HAND[ov.st]&&HAND[ov.st].move&&
 addEventListener('pointerup',e=>{if(ov&&ov.dr){const r=ov.dr;ov.dr=null;if(HAND[ov.st]&&HAND[ov.st].up&&ov.wait<=0)HAND[ov.st].up(clamp01((e.clientX-r.left)/r.width),clamp01((e.clientY-r.top)/r.height))}if(ov&&ov.st==='hold')holdEnd();if(ov)ov.drag=false;if(swp){const dx=e.clientX-swp[0],dy=e.clientY-swp[1];swp=null;if(Math.max(Math.abs(dx),Math.abs(dy))>30)swipeIn(Math.abs(dx)>Math.abs(dy)?(dx<0?'L':'R'):(dy<0?'U':'D'))}});
 addEventListener('pointercancel',()=>{if(ov&&ov.st==='hold')holdEnd()});
 addEventListener('keyup',e=>{if(ov&&ov.st==='hold'&&(e.code==='Space'||e.code==='KeyE'||e.code==='Enter'))holdEnd()});
-function takeOut(){if(!ov||ov.st!=='oven'||ov.wait>0)return;const p=ov.p,pw=ups.has('oven')?[.58,.83]:[.62,.79];const r=p<.42?'raw':p>.96?'burnt':p>=pw[0]&&p<=pw[1]?'p':'g';const o=ov;closeOven();
+function takeOut(){if(!ov||ov.st!=='oven'||ov.wait>0)return;const p=ov.p,pw=ovPW();if(p<.4){sfx.puff();toast('아직 허여멀개요. 조금만 더 기다려요!');return}const r=p>1.05?'burnt':p>=pw[0]&&p<=pw[1]?'p':'g';const o=ov;closeOven();
  if(r==='burnt'){sfx.puff();toast('앗, 까맣게 탔어요');say(meL,'다시 해 볼까?')}
- else if(r==='raw'){sfx.puff();toast('아직 허여멀개요. 조금 더 구워야 해요')}
  else finishBake(o.b,o.prep,r,o.quick,o)}
 
 /* ---------- 라벨 ---------- */
