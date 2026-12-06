@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit",
+      "Write",
+      "Bash(node:*)",
+      "Bash(python3:*)",
+      "Bash(cp:*)",
+      "Bash(mkdir:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(grep:*)",
+      "Bash(sed:*)",
+      "Bash(rm -f _t.html)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git pull:*)",
+      "Bash(gh api:*)",
+      "mcp__claude-artifacts__get_artifact",
+      "mcp__claude-artifacts__list_artifacts",
+      "mcp__claude-artifacts__read_artifact",
+      "mcp__claude-artifacts__publish_files",
+      "mcp__claude-artifacts__publish_version"
+    ]
+  }
+}
